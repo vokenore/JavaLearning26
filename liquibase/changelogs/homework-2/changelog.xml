@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>   
+<databaseChangeLog
+   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd
+      http://www.liquibase.org/xml/ns/pro 
+      http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd"
+      logicalFilePath="homework-2">  
+    
+    <!-- create tables -->
+    
+    <changeSet id="homework-2-users" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/01.create-users-table.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="homework-2-userprofiles" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/02.create-userprofiles-table.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="homework-2-courses" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/03.create-courses-table.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="homework-2-lessons" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/04.create-lessons-table.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="homework-2-subscriptions" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/05.create-subscriptions-table.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <!-- create indexes -->
+
+    <changeSet id="homework-2-idx-userprofiles" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/06.create-index-userprofiles.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="homework-2-idx-lessons" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/07.create-index-lessons.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="homework-2-idx-subscriptions" author="Yulian Safronnikov">
+        <sqlFile encoding="utf8" path="./sql/08.create-index-subscriptions.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+
+</databaseChangeLog> 
