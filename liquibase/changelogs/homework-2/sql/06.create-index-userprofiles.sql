@@ -1,1 +1,0 @@
-create index idx_userprofiles_user_id on userprofiles(user_id);

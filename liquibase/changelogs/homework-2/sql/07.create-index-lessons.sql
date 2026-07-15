@@ -1,1 +1,0 @@
-create index idx_lessons_course_id on lessons(course_id);
