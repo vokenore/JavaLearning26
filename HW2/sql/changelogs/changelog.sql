@@ -58,8 +58,7 @@ CREATE TABLE tasks (
 CREATE TABLE homeworks (
     lesson_id INT PRIMARY KEY REFERENCES lessons(lesson_id) ON DELETE CASCADE,
     content VARCHAR,
-    answer VARCHAR(255),
-    is_complete BOOLEAN DEFAULT FALSE
+    answer VARCHAR(255)
 );
 
 --changeset yulian:008_create_indexes_for_foreign_keys
