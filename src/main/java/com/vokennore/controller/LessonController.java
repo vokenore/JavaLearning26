@@ -6,8 +6,6 @@ import com.vokennore.service.LessonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
-import java.util.Map;
-
 @Controller
 public class LessonController extends BaseController {
 
@@ -23,7 +21,7 @@ public class LessonController extends BaseController {
         return toJson(lessonService.create(dto));
     }
 
-    public String getById(Integer lessonId) {
+    public String getById(Long lessonId) {
         return toJson(lessonService.getById(lessonId));
     }
 
@@ -31,12 +29,11 @@ public class LessonController extends BaseController {
         return toJson(lessonService.getAll());
     }
 
-    public String update(Integer lessonId, LessonDto dto) {
+    public String update(Long lessonId, LessonDto dto) {
         return toJson(lessonService.update(lessonId, dto));
     }
 
-    public String delete(Integer lessonId) {
+    public void delete(Long lessonId) {
         lessonService.delete(lessonId);
-        return toJson(Map.of("status", "deleted", "lessonId", lessonId));
     }
 }

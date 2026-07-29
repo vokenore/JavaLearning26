@@ -1,21 +1,23 @@
 package com.vokennore.dto;
 
+import com.vokennore.entity.Subscription;
+
 import java.time.LocalDate;
 
 public class SubscriptionDto {
 
-    private Integer userId;
-    private Integer courseId;
-    private Integer currentLesson;
+    private Long userId;
+    private Long courseId;
+    private Long currentLesson;
     private LocalDate startDate;
     private Boolean isFinished;
-    private Integer mentorId;
+    private Long mentorId;
 
     public SubscriptionDto() {
     }
 
-    public SubscriptionDto(Integer userId, Integer courseId, Integer currentLesson,
-                           LocalDate startDate, Boolean isFinished, Integer mentorId) {
+    public SubscriptionDto(Long userId, Long courseId, Long currentLesson,
+                            LocalDate startDate, Boolean isFinished, Long mentorId) {
         this.userId = userId;
         this.courseId = courseId;
         this.currentLesson = currentLesson;
@@ -24,27 +26,36 @@ public class SubscriptionDto {
         this.mentorId = mentorId;
     }
 
-    public Integer getUserId() {
+    public static SubscriptionDto fromEntity(Subscription entity) {
+        return new SubscriptionDto(entity.getUserId(), entity.getCourseId(), entity.getCurrentLesson(),
+                entity.getStartDate(), entity.getIsFinished(), entity.getMentorId());
+    }
+
+    public Subscription toEntity() {
+        return new Subscription(userId, courseId, currentLesson, startDate, isFinished, mentorId);
+    }
+
+    public Long getUserId() {
         return userId;
     }
 
-    public void setUserId(Integer userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
 
-    public Integer getCourseId() {
+    public Long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(Integer courseId) {
+    public void setCourseId(Long courseId) {
         this.courseId = courseId;
     }
 
-    public Integer getCurrentLesson() {
+    public Long getCurrentLesson() {
         return currentLesson;
     }
 
-    public void setCurrentLesson(Integer currentLesson) {
+    public void setCurrentLesson(Long currentLesson) {
         this.currentLesson = currentLesson;
     }
 
@@ -64,11 +75,11 @@ public class SubscriptionDto {
         this.isFinished = isFinished;
     }
 
-    public Integer getMentorId() {
+    public Long getMentorId() {
         return mentorId;
     }
 
-    public void setMentorId(Integer mentorId) {
+    public void setMentorId(Long mentorId) {
         this.mentorId = mentorId;
     }
 }

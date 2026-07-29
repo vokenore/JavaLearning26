@@ -1,35 +1,45 @@
 package com.vokennore.dto;
 
+import com.vokennore.entity.Task;
+
 public class TaskDto {
 
-    private Integer taskId;
-    private Integer lessonId;
+    private Long taskId;
+    private Long lessonId;
     private String content;
     private String rightAnswer;
 
     public TaskDto() {
     }
 
-    public TaskDto(Integer taskId, Integer lessonId, String content, String rightAnswer) {
+    public TaskDto(Long taskId, Long lessonId, String content, String rightAnswer) {
         this.taskId = taskId;
         this.lessonId = lessonId;
         this.content = content;
         this.rightAnswer = rightAnswer;
     }
 
-    public Integer getTaskId() {
+    public static TaskDto fromEntity(Task entity) {
+        return new TaskDto(entity.getTaskId(), entity.getLessonId(), entity.getContent(), entity.getRightAnswer());
+    }
+
+    public Task toEntity() {
+        return new Task(taskId, lessonId, content, rightAnswer);
+    }
+
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(Integer taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 
-    public Integer getLessonId() {
+    public Long getLessonId() {
         return lessonId;
     }
 
-    public void setLessonId(Integer lessonId) {
+    public void setLessonId(Long lessonId) {
         this.lessonId = lessonId;
     }
 

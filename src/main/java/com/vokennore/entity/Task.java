@@ -2,34 +2,34 @@ package com.vokennore.entity;
 
 public class Task {
 
-    private Integer taskId;
-    private Integer lessonId;
+    private Long taskId;
+    private Long lessonId;
     private String content;
     private String rightAnswer;
 
     public Task() {
     }
 
-    public Task(Integer taskId, Integer lessonId, String content, String rightAnswer) {
+    public Task(Long taskId, Long lessonId, String content, String rightAnswer) {
         this.taskId = taskId;
         this.lessonId = lessonId;
         this.content = content;
         this.rightAnswer = rightAnswer;
     }
 
-    public Integer getTaskId() {
+    public Long getTaskId() {
         return taskId;
     }
 
-    public void setTaskId(Integer taskId) {
+    public void setTaskId(Long taskId) {
         this.taskId = taskId;
     }
 
-    public Integer getLessonId() {
+    public Long getLessonId() {
         return lessonId;
     }
 
-    public void setLessonId(Integer lessonId) {
+    public void setLessonId(Long lessonId) {
         this.lessonId = lessonId;
     }
 

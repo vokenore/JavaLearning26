@@ -6,8 +6,6 @@ import com.vokennore.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
-import java.util.Map;
-
 @Controller
 public class TaskController extends BaseController {
 
@@ -23,7 +21,7 @@ public class TaskController extends BaseController {
         return toJson(taskService.create(dto));
     }
 
-    public String getById(Integer taskId) {
+    public String getById(Long taskId) {
         return toJson(taskService.getById(taskId));
     }
 
@@ -31,12 +29,11 @@ public class TaskController extends BaseController {
         return toJson(taskService.getAll());
     }
 
-    public String update(Integer taskId, TaskDto dto) {
+    public String update(Long taskId, TaskDto dto) {
         return toJson(taskService.update(taskId, dto));
     }
 
-    public String delete(Integer taskId) {
+    public void delete(Long taskId) {
         taskService.delete(taskId);
-        return toJson(Map.of("status", "deleted", "taskId", taskId));
     }
 }

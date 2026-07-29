@@ -1,34 +1,17 @@
 package com.vokennore.repository;
 
 import com.vokennore.entity.User;
-import org.springframework.stereotype.Repository;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class UserRepository {
+public interface UserRepository {
 
-    private final Map<Integer, User> storage = new HashMap<>();
-    private final AtomicInteger idGenerator = new AtomicInteger(0);
+    User save(User user);
 
-    public User save(User user) {
-        if (user.getUserId() == null) {
-            user.setUserId(idGenerator.incrementAndGet());
-        }
-        storage.put(user.getUserId(), user);
-        return user;
-    }
+    Optional<User> findById(Long userId);
 
-    public Optional<User> findById(Integer userId) {
-        return Optional.ofNullable(storage.get(userId));
-    }
+    List<User> findAll();
 
-    public List<User> findAll() {
-        return new ArrayList<>(storage.values());
-    }
-
-    public void deleteById(Integer userId) {
-        storage.remove(userId);
-    }
+    void deleteById(Long userId);
 }

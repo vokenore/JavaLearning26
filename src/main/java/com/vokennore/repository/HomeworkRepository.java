@@ -1,29 +1,17 @@
 package com.vokennore.repository;
 
 import com.vokennore.entity.Homework;
-import org.springframework.stereotype.Repository;
 
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class HomeworkRepository {
+public interface HomeworkRepository {
 
-    private final Map<Integer, Homework> storage = new HashMap<>();
+    Homework save(Homework homework);
 
-    public Homework save(Homework homework) {
-        storage.put(homework.getLessonId(), homework);
-        return homework;
-    }
+    Optional<Homework> findById(Long lessonId);
 
-    public Optional<Homework> findById(Integer lessonId) {
-        return Optional.ofNullable(storage.get(lessonId));
-    }
+    List<Homework> findAll();
 
-    public List<Homework> findAll() {
-        return new ArrayList<>(storage.values());
-    }
-
-    public void deleteById(Integer lessonId) {
-        storage.remove(lessonId);
-    }
+    void deleteById(Long lessonId);
 }

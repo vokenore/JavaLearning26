@@ -2,8 +2,8 @@ package com.vokennore.entity;
 
 public class Lesson {
 
-    private Integer lessonId;
-    private Integer courseId;
+    private Long lessonId;
+    private Long courseId;
     private String name;
     private Integer chapter;
     private String content;
@@ -11,7 +11,7 @@ public class Lesson {
     public Lesson() {
     }
 
-    public Lesson(Integer lessonId, Integer courseId, String name, Integer chapter, String content) {
+    public Lesson(Long lessonId, Long courseId, String name, Integer chapter, String content) {
         this.lessonId = lessonId;
         this.courseId = courseId;
         this.name = name;
@@ -19,19 +19,19 @@ public class Lesson {
         this.content = content;
     }
 
-    public Integer getLessonId() {
+    public Long getLessonId() {
         return lessonId;
     }
 
-    public void setLessonId(Integer lessonId) {
+    public void setLessonId(Long lessonId) {
         this.lessonId = lessonId;
     }
 
-    public Integer getCourseId() {
+    public Long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(Integer courseId) {
+    public void setCourseId(Long courseId) {
         this.courseId = courseId;
     }
 

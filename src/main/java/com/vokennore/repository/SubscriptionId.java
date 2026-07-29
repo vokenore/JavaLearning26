@@ -4,26 +4,30 @@ import java.util.Objects;
 
 public class SubscriptionId {
 
-    private final Integer userId;
-    private final Integer courseId;
+    private final Long userId;
+    private final Long courseId;
 
-    public SubscriptionId(Integer userId, Integer courseId) {
+    public SubscriptionId(Long userId, Long courseId) {
         this.userId = userId;
         this.courseId = courseId;
     }
 
-    public Integer getUserId() {
+    public Long getUserId() {
         return userId;
     }
 
-    public Integer getCourseId() {
+    public Long getCourseId() {
         return courseId;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof SubscriptionId)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof SubscriptionId)) {
+            return false;
+        }
         SubscriptionId that = (SubscriptionId) o;
         return Objects.equals(userId, that.userId) && Objects.equals(courseId, that.courseId);
     }

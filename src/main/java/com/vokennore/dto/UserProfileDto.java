@@ -1,32 +1,40 @@
 package com.vokennore.dto;
 
+import com.vokennore.entity.UserProfile;
+
 public class UserProfileDto {
 
-    private Integer userId;
+    private Long userId;
     private String avatarUrl;
     private String phoneNumber;
-    private String email;
     private String firstName;
     private String lastName;
 
     public UserProfileDto() {
     }
 
-    public UserProfileDto(Integer userId, String avatarUrl, String phoneNumber,
-                          String email, String firstName, String lastName) {
+    public UserProfileDto(Long userId, String avatarUrl, String phoneNumber, String firstName, String lastName) {
         this.userId = userId;
         this.avatarUrl = avatarUrl;
         this.phoneNumber = phoneNumber;
-        this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
     }
 
-    public Integer getUserId() {
+    public static UserProfileDto fromEntity(UserProfile entity) {
+        return new UserProfileDto(entity.getUserId(), entity.getAvatarUrl(), entity.getPhoneNumber(),
+                entity.getFirstName(), entity.getLastName());
+    }
+
+    public UserProfile toEntity() {
+        return new UserProfile(userId, avatarUrl, phoneNumber, firstName, lastName);
+    }
+
+    public Long getUserId() {
         return userId;
     }
 
-    public void setUserId(Integer userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
 
@@ -44,14 +52,6 @@ public class UserProfileDto {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getFirstName() {

@@ -6,8 +6,6 @@ import com.vokennore.service.SubscriptionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
-import java.util.Map;
-
 @Controller
 public class SubscriptionController extends BaseController {
 
@@ -23,7 +21,7 @@ public class SubscriptionController extends BaseController {
         return toJson(subscriptionService.create(dto));
     }
 
-    public String getById(Integer userId, Integer courseId) {
+    public String getById(Long userId, Long courseId) {
         return toJson(subscriptionService.getById(userId, courseId));
     }
 
@@ -31,12 +29,11 @@ public class SubscriptionController extends BaseController {
         return toJson(subscriptionService.getAll());
     }
 
-    public String update(Integer userId, Integer courseId, SubscriptionDto dto) {
+    public String update(Long userId, Long courseId, SubscriptionDto dto) {
         return toJson(subscriptionService.update(userId, courseId, dto));
     }
 
-    public String delete(Integer userId, Integer courseId) {
+    public void delete(Long userId, Long courseId) {
         subscriptionService.delete(userId, courseId);
-        return toJson(Map.of("status", "deleted", "userId", userId, "courseId", courseId));
     }
 }

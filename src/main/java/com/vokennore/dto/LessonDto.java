@@ -1,9 +1,11 @@
 package com.vokennore.dto;
 
+import com.vokennore.entity.Lesson;
+
 public class LessonDto {
 
-    private Integer lessonId;
-    private Integer courseId;
+    private Long lessonId;
+    private Long courseId;
     private String name;
     private Integer chapter;
     private String content;
@@ -11,7 +13,7 @@ public class LessonDto {
     public LessonDto() {
     }
 
-    public LessonDto(Integer lessonId, Integer courseId, String name, Integer chapter, String content) {
+    public LessonDto(Long lessonId, Long courseId, String name, Integer chapter, String content) {
         this.lessonId = lessonId;
         this.courseId = courseId;
         this.name = name;
@@ -19,19 +21,28 @@ public class LessonDto {
         this.content = content;
     }
 
-    public Integer getLessonId() {
+    public static LessonDto fromEntity(Lesson entity) {
+        return new LessonDto(entity.getLessonId(), entity.getCourseId(), entity.getName(),
+                entity.getChapter(), entity.getContent());
+    }
+
+    public Lesson toEntity() {
+        return new Lesson(lessonId, courseId, name, chapter, content);
+    }
+
+    public Long getLessonId() {
         return lessonId;
     }
 
-    public void setLessonId(Integer lessonId) {
+    public void setLessonId(Long lessonId) {
         this.lessonId = lessonId;
     }
 
-    public Integer getCourseId() {
+    public Long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(Integer courseId) {
+    public void setCourseId(Long courseId) {
         this.courseId = courseId;
     }
 

@@ -1,27 +1,38 @@
 package com.vokennore.dto;
 
+import com.vokennore.entity.Course;
+import com.vokennore.entity.Difficulty;
+
 public class CourseDto {
 
-    private Integer courseId;
+    private Long courseId;
     private String name;
-    private String difficulty;
+    private Difficulty difficulty;
     private String description;
 
     public CourseDto() {
     }
 
-    public CourseDto(Integer courseId, String name, String difficulty, String description) {
+    public CourseDto(Long courseId, String name, Difficulty difficulty, String description) {
         this.courseId = courseId;
         this.name = name;
         this.difficulty = difficulty;
         this.description = description;
     }
 
-    public Integer getCourseId() {
+    public static CourseDto fromEntity(Course entity) {
+        return new CourseDto(entity.getCourseId(), entity.getName(), entity.getDifficulty(), entity.getDescription());
+    }
+
+    public Course toEntity() {
+        return new Course(courseId, name, difficulty, description);
+    }
+
+    public Long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(Integer courseId) {
+    public void setCourseId(Long courseId) {
         this.courseId = courseId;
     }
 
@@ -33,11 +44,11 @@ public class CourseDto {
         this.name = name;
     }
 
-    public String getDifficulty() {
+    public Difficulty getDifficulty() {
         return difficulty;
     }
 
-    public void setDifficulty(String difficulty) {
+    public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
     }
 

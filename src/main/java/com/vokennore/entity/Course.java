@@ -2,26 +2,26 @@ package com.vokennore.entity;
 
 public class Course {
 
-    private Integer courseId;
+    private Long courseId;
     private String name;
-    private String difficulty;
+    private Difficulty difficulty;
     private String description;
 
     public Course() {
     }
 
-    public Course(Integer courseId, String name, String difficulty, String description) {
+    public Course(Long courseId, String name, Difficulty difficulty, String description) {
         this.courseId = courseId;
         this.name = name;
         this.difficulty = difficulty;
         this.description = description;
     }
 
-    public Integer getCourseId() {
+    public Long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(Integer courseId) {
+    public void setCourseId(Long courseId) {
         this.courseId = courseId;
     }
 
@@ -33,11 +33,11 @@ public class Course {
         this.name = name;
     }
 
-    public String getDifficulty() {
+    public Difficulty getDifficulty() {
         return difficulty;
     }
 
-    public void setDifficulty(String difficulty) {
+    public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
     }
 

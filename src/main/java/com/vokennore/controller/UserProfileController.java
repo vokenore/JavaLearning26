@@ -6,8 +6,6 @@ import com.vokennore.service.UserProfileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
-import java.util.Map;
-
 @Controller
 public class UserProfileController extends BaseController {
 
@@ -23,7 +21,7 @@ public class UserProfileController extends BaseController {
         return toJson(userProfileService.create(dto));
     }
 
-    public String getById(Integer userId) {
+    public String getById(Long userId) {
         return toJson(userProfileService.getById(userId));
     }
 
@@ -31,12 +29,11 @@ public class UserProfileController extends BaseController {
         return toJson(userProfileService.getAll());
     }
 
-    public String update(Integer userId, UserProfileDto dto) {
+    public String update(Long userId, UserProfileDto dto) {
         return toJson(userProfileService.update(userId, dto));
     }
 
-    public String delete(Integer userId) {
+    public void delete(Long userId) {
         userProfileService.delete(userId);
-        return toJson(Map.of("status", "deleted", "userId", userId));
     }
 }

@@ -2,24 +2,24 @@ package com.vokennore.entity;
 
 public class Homework {
 
-    private Integer lessonId;
+    private Long lessonId;
     private String content;
     private String answer;
 
     public Homework() {
     }
 
-    public Homework(Integer lessonId, String content, String answer) {
+    public Homework(Long lessonId, String content, String answer) {
         this.lessonId = lessonId;
         this.content = content;
         this.answer = answer;
     }
 
-    public Integer getLessonId() {
+    public Long getLessonId() {
         return lessonId;
     }
 
-    public void setLessonId(Integer lessonId) {
+    public void setLessonId(Long lessonId) {
         this.lessonId = lessonId;
     }
 

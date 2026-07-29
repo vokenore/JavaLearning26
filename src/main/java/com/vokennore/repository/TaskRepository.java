@@ -1,34 +1,17 @@
 package com.vokennore.repository;
 
 import com.vokennore.entity.Task;
-import org.springframework.stereotype.Repository;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class TaskRepository {
+public interface TaskRepository {
 
-    private final Map<Integer, Task> storage = new HashMap<>();
-    private final AtomicInteger idGenerator = new AtomicInteger(0);
+    Task save(Task task);
 
-    public Task save(Task task) {
-        if (task.getTaskId() == null) {
-            task.setTaskId(idGenerator.incrementAndGet());
-        }
-        storage.put(task.getTaskId(), task);
-        return task;
-    }
+    Optional<Task> findById(Long taskId);
 
-    public Optional<Task> findById(Integer taskId) {
-        return Optional.ofNullable(storage.get(taskId));
-    }
+    List<Task> findAll();
 
-    public List<Task> findAll() {
-        return new ArrayList<>(storage.values());
-    }
-
-    public void deleteById(Integer taskId) {
-        storage.remove(taskId);
-    }
+    void deleteById(Long taskId);
 }

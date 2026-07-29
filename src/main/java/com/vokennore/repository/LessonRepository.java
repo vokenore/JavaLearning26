@@ -1,34 +1,17 @@
 package com.vokennore.repository;
 
 import com.vokennore.entity.Lesson;
-import org.springframework.stereotype.Repository;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class LessonRepository {
+public interface LessonRepository {
 
-    private final Map<Integer, Lesson> storage = new HashMap<>();
-    private final AtomicInteger idGenerator = new AtomicInteger(0);
+    Lesson save(Lesson lesson);
 
-    public Lesson save(Lesson lesson) {
-        if (lesson.getLessonId() == null) {
-            lesson.setLessonId(idGenerator.incrementAndGet());
-        }
-        storage.put(lesson.getLessonId(), lesson);
-        return lesson;
-    }
+    Optional<Lesson> findById(Long lessonId);
 
-    public Optional<Lesson> findById(Integer lessonId) {
-        return Optional.ofNullable(storage.get(lessonId));
-    }
+    List<Lesson> findAll();
 
-    public List<Lesson> findAll() {
-        return new ArrayList<>(storage.values());
-    }
-
-    public void deleteById(Integer lessonId) {
-        storage.remove(lessonId);
-    }
+    void deleteById(Long lessonId);
 }

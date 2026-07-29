@@ -1,29 +1,17 @@
 package com.vokennore.repository;
 
 import com.vokennore.entity.UserProfile;
-import org.springframework.stereotype.Repository;
 
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class UserProfileRepository {
+public interface UserProfileRepository {
 
-    private final Map<Integer, UserProfile> storage = new HashMap<>();
+    UserProfile save(UserProfile profile);
 
-    public UserProfile save(UserProfile profile) {
-        storage.put(profile.getUserId(), profile);
-        return profile;
-    }
+    Optional<UserProfile> findById(Long userId);
 
-    public Optional<UserProfile> findById(Integer userId) {
-        return Optional.ofNullable(storage.get(userId));
-    }
+    List<UserProfile> findAll();
 
-    public List<UserProfile> findAll() {
-        return new ArrayList<>(storage.values());
-    }
-
-    public void deleteById(Integer userId) {
-        storage.remove(userId);
-    }
+    void deleteById(Long userId);
 }

@@ -1,27 +1,36 @@
 package com.vokennore.dto;
 
+import com.vokennore.entity.Role;
+import com.vokennore.entity.User;
+
 public class UserDto {
 
-    private Integer userId;
+    private Long userId;
     private String email;
-    private String password;
-    private String role;
+    private Role role;
 
     public UserDto() {
     }
 
-    public UserDto(Integer userId, String email, String password, String role) {
+    public UserDto(Long userId, String email, Role role) {
         this.userId = userId;
         this.email = email;
-        this.password = password;
         this.role = role;
     }
 
-    public Integer getUserId() {
+    public static UserDto fromEntity(User entity) {
+        return new UserDto(entity.getUserId(), entity.getEmail(), entity.getRole());
+    }
+
+    public User toEntity() {
+        return new User(userId, email, null, role);
+    }
+
+    public Long getUserId() {
         return userId;
     }
 
-    public void setUserId(Integer userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
 
@@ -33,19 +42,11 @@ public class UserDto {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 }

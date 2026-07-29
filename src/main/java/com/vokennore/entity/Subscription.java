@@ -4,18 +4,18 @@ import java.time.LocalDate;
 
 public class Subscription {
 
-    private Integer userId;
-    private Integer courseId;
-    private Integer currentLesson;
+    private Long userId;
+    private Long courseId;
+    private Long currentLesson;
     private LocalDate startDate;
     private Boolean isFinished;
-    private Integer mentorId;
+    private Long mentorId;
 
     public Subscription() {
     }
 
-    public Subscription(Integer userId, Integer courseId, Integer currentLesson,
-                        LocalDate startDate, Boolean isFinished, Integer mentorId) {
+    public Subscription(Long userId, Long courseId, Long currentLesson,
+                         LocalDate startDate, Boolean isFinished, Long mentorId) {
         this.userId = userId;
         this.courseId = courseId;
         this.currentLesson = currentLesson;
@@ -24,27 +24,27 @@ public class Subscription {
         this.mentorId = mentorId;
     }
 
-    public Integer getUserId() {
+    public Long getUserId() {
         return userId;
     }
 
-    public void setUserId(Integer userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
 
-    public Integer getCourseId() {
+    public Long getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(Integer courseId) {
+    public void setCourseId(Long courseId) {
         this.courseId = courseId;
     }
 
-    public Integer getCurrentLesson() {
+    public Long getCurrentLesson() {
         return currentLesson;
     }
 
-    public void setCurrentLesson(Integer currentLesson) {
+    public void setCurrentLesson(Long currentLesson) {
         this.currentLesson = currentLesson;
     }
 
@@ -64,11 +64,11 @@ public class Subscription {
         this.isFinished = isFinished;
     }
 
-    public Integer getMentorId() {
+    public Long getMentorId() {
         return mentorId;
     }
 
-    public void setMentorId(Integer mentorId) {
+    public void setMentorId(Long mentorId) {
         this.mentorId = mentorId;
     }
 }

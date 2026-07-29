@@ -1,30 +1,17 @@
 package com.vokennore.repository;
 
 import com.vokennore.entity.Subscription;
-import org.springframework.stereotype.Repository;
 
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class SubscriptionRepository {
+public interface SubscriptionRepository {
 
-    private final Map<SubscriptionId, Subscription> storage = new HashMap<>();
+    Subscription save(Subscription subscription);
 
-    public Subscription save(Subscription subscription) {
-        SubscriptionId id = new SubscriptionId(subscription.getUserId(), subscription.getCourseId());
-        storage.put(id, subscription);
-        return subscription;
-    }
+    Optional<Subscription> findById(Long userId, Long courseId);
 
-    public Optional<Subscription> findById(Integer userId, Integer courseId) {
-        return Optional.ofNullable(storage.get(new SubscriptionId(userId, courseId)));
-    }
+    List<Subscription> findAll();
 
-    public List<Subscription> findAll() {
-        return new ArrayList<>(storage.values());
-    }
-
-    public void deleteById(Integer userId, Integer courseId) {
-        storage.remove(new SubscriptionId(userId, courseId));
-    }
+    void deleteById(Long userId, Long courseId);
 }
