@@ -1,1 +1,0 @@
-java -cp "liquibase-core-4.5.0.jar;postgresql-42.3.0.jar;snakeyaml-1.29.jar" liquibase.integration.commandline.Main update
