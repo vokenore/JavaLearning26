@@ -28,13 +28,15 @@ public class JdbcSubscriptionRepository implements SubscriptionRepository {
     @Override
     public Subscription save(Subscription subscription) {
         Connection connection = connectionHolder.getConnection(false);
-        String sql = "INSERT INTO subscriptions (user_id, course_id, current_lesson, startdate, isfinished, mentor_id) " +
-                "VALUES (?, ?, ?, ?, ?, ?) " +
-                "ON CONFLICT (user_id, course_id) DO UPDATE SET " +
-                "current_lesson = EXCLUDED.current_lesson, " +
-                "startdate = EXCLUDED.startdate, " +
-                "isfinished = EXCLUDED.isfinished, " +
-                "mentor_id = EXCLUDED.mentor_id";
+        String sql = """
+            INSERT INTO subscriptions (user_id, course_id, current_lesson, startdate, isfinished, mentor_id)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT (user_id, course_id) DO UPDATE SET
+            current_lesson = EXCLUDED.current_lesson,
+            startdate = EXCLUDED.startdate,
+            isfinished = EXCLUDED.isfinished,
+            mentor_id = EXCLUDED.mentor_id
+            """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, subscription.getUserId());
             statement.setLong(2, subscription.getCourseId());
@@ -52,8 +54,10 @@ public class JdbcSubscriptionRepository implements SubscriptionRepository {
     @Override
     public Optional<Subscription> findById(Long userId, Long courseId) {
         Connection connection = connectionHolder.getConnection(false);
-        String sql = "SELECT user_id, course_id, current_lesson, startdate, isfinished, mentor_id " +
-                "FROM subscriptions WHERE user_id = ? AND course_id = ?";
+        String sql = """
+            SELECT user_id, course_id, current_lesson, startdate, isfinished, mentor_id
+            FROM subscriptions WHERE user_id = ? AND course_id = ?
+            """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, userId);
             statement.setLong(2, courseId);
@@ -71,7 +75,10 @@ public class JdbcSubscriptionRepository implements SubscriptionRepository {
     @Override
     public List<Subscription> findAll() {
         Connection connection = connectionHolder.getConnection(false);
-        String sql = "SELECT user_id, course_id, current_lesson, startdate, isfinished, mentor_id FROM subscriptions";
+        String sql = """
+            SELECT user_id, course_id, current_lesson, startdate, isfinished, mentor_id
+            FROM subscriptions
+            """;
         List<Subscription> result = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
@@ -87,7 +94,9 @@ public class JdbcSubscriptionRepository implements SubscriptionRepository {
     @Override
     public void deleteById(Long userId, Long courseId) {
         Connection connection = connectionHolder.getConnection(false);
-        String sql = "DELETE FROM subscriptions WHERE user_id = ? AND course_id = ?";
+        String sql = """
+            DELETE FROM subscriptions WHERE user_id = ? AND course_id = ?
+            """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, userId);
             statement.setLong(2, courseId);
