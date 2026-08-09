@@ -15,4 +15,6 @@ public interface SubscriptionService {
     SubscriptionDto update(Long userId, Long courseId, SubscriptionDto dto);
 
     void delete(Long userId, Long courseId);
+
+    SubscriptionDto enrollAndSetCurrentLesson(SubscriptionDto dto, Long currentLessonId);
 }

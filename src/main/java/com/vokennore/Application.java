@@ -21,11 +21,13 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 import java.time.LocalDate;
 
 @Configuration
 @ComponentScan(basePackageClasses = Application.class)
+@EnableAspectJAutoProxy
 public class Application {
 
     public static void main(String[] args) {
@@ -94,6 +96,9 @@ public class Application {
         subscriptionController.delete(1L, 2L);
         System.out.println(subscriptionController.update(1L, 1L, new SubscriptionDto(1L, 1L, 1L, LocalDate.now(), true, 2L)));
         System.out.println(subscriptionController.getById(1L, 1L));
+
+        System.out.println(subscriptionController.enrollAndSetCurrentLesson(
+                new SubscriptionDto(1L, 1L, null, LocalDate.now(), false, 2L), 1L));
 
         context.close();
     }

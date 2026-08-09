@@ -36,4 +36,8 @@ public class SubscriptionController extends BaseController {
     public void delete(Long userId, Long courseId) {
         subscriptionService.delete(userId, courseId);
     }
+
+    public String enrollAndSetCurrentLesson(SubscriptionDto dto, Long currentLessonId) {
+        return toJson(subscriptionService.enrollAndSetCurrentLesson(dto, currentLessonId));
+    }
 }

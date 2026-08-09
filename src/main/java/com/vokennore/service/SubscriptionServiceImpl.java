@@ -1,5 +1,6 @@
 package com.vokennore.service;
 
+import com.vokennore.aop.Transaction;
 import com.vokennore.dto.SubscriptionDto;
 import com.vokennore.entity.Subscription;
 import com.vokennore.repository.SubscriptionRepository;
@@ -52,5 +53,19 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     @Override
     public void delete(Long userId, Long courseId) {
         subscriptionRepository.deleteById(userId, courseId);
+    }
+
+    @Transaction
+    @Override
+    public SubscriptionDto enrollAndSetCurrentLesson(SubscriptionDto dto, Long currentLessonId) {
+        Subscription saved = subscriptionRepository.save(dto.toEntity());
+
+        if (currentLessonId != null && currentLessonId <= 0) {
+            throw new IllegalArgumentException("Invalid lesson id: " + currentLessonId);
+        }
+
+        saved.setCurrentLesson(currentLessonId);
+        Subscription updated = subscriptionRepository.save(saved);
+        return SubscriptionDto.fromEntity(updated);
     }
 }
