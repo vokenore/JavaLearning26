@@ -22,10 +22,6 @@ public class UserDto {
         return new UserDto(entity.getUserId(), entity.getEmail(), entity.getRole());
     }
 
-    public User toEntity() {
-        return new User(userId, email, null, role);
-    }
-
     public Long getUserId() {
         return userId;
     }

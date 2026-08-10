@@ -1,16 +1,36 @@
 package com.vokennore.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.MapsId;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "homeworks")
 public class Homework {
 
+    @Id
+    @Column(name = "lesson_id")
     private Long lessonId;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @MapsId
+    @JoinColumn(name = "lesson_id")
+    private Lesson lesson;
+
     private String content;
+
     private String answer;
 
     public Homework() {
     }
 
-    public Homework(Long lessonId, String content, String answer) {
-        this.lessonId = lessonId;
+    public Homework(Lesson lesson, String content, String answer) {
+        this.lesson = lesson;
         this.content = content;
         this.answer = answer;
     }
@@ -19,8 +39,12 @@ public class Homework {
         return lessonId;
     }
 
-    public void setLessonId(Long lessonId) {
-        this.lessonId = lessonId;
+    public Lesson getLesson() {
+        return lesson;
+    }
+
+    public void setLesson(Lesson lesson) {
+        this.lesson = lesson;
     }
 
     public String getContent() {

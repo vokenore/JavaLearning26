@@ -26,10 +26,6 @@ public class UserProfileDto {
                 entity.getFirstName(), entity.getLastName());
     }
 
-    public UserProfile toEntity() {
-        return new UserProfile(userId, avatarUrl, phoneNumber, firstName, lastName);
-    }
-
     public Long getUserId() {
         return userId;
     }

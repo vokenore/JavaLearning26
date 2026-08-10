@@ -27,12 +27,13 @@ public class SubscriptionDto {
     }
 
     public static SubscriptionDto fromEntity(Subscription entity) {
-        return new SubscriptionDto(entity.getUserId(), entity.getCourseId(), entity.getCurrentLesson(),
-                entity.getStartDate(), entity.getIsFinished(), entity.getMentorId());
-    }
-
-    public Subscription toEntity() {
-        return new Subscription(userId, courseId, currentLesson, startDate, isFinished, mentorId);
+        return new SubscriptionDto(
+                entity.getStudent().getUserId(),
+                entity.getCourse().getCourseId(),
+                entity.getCurrentLesson() != null ? entity.getCurrentLesson().getLessonId() : null,
+                entity.getStartDate(),
+                entity.getIsFinished(),
+                entity.getMentor() != null ? entity.getMentor().getUserId() : null);
     }
 
     public Long getUserId() {

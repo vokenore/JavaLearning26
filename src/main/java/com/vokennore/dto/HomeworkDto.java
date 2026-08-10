@@ -21,10 +21,6 @@ public class HomeworkDto {
         return new HomeworkDto(entity.getLessonId(), entity.getContent(), entity.getAnswer());
     }
 
-    public Homework toEntity() {
-        return new Homework(lessonId, content, answer);
-    }
-
     public Long getLessonId() {
         return lessonId;
     }

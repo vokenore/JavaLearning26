@@ -9,7 +9,11 @@ public interface TaskRepository {
 
     Task save(Task task);
 
+    Task update(Task task);
+
     Optional<Task> findById(Long taskId);
+
+    Task getReference(Long taskId);
 
     List<Task> findAll();
 

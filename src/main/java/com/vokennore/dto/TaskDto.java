@@ -20,11 +20,7 @@ public class TaskDto {
     }
 
     public static TaskDto fromEntity(Task entity) {
-        return new TaskDto(entity.getTaskId(), entity.getLessonId(), entity.getContent(), entity.getRightAnswer());
-    }
-
-    public Task toEntity() {
-        return new Task(taskId, lessonId, content, rightAnswer);
+        return new TaskDto(entity.getTaskId(), entity.getLesson().getLessonId(), entity.getContent(), entity.getRightAnswer());
     }
 
     public Long getTaskId() {

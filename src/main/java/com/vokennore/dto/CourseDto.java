@@ -24,10 +24,6 @@ public class CourseDto {
         return new CourseDto(entity.getCourseId(), entity.getName(), entity.getDifficulty(), entity.getDescription());
     }
 
-    public Course toEntity() {
-        return new Course(courseId, name, difficulty, description);
-    }
-
     public Long getCourseId() {
         return courseId;
     }

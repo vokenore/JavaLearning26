@@ -22,12 +22,8 @@ public class LessonDto {
     }
 
     public static LessonDto fromEntity(Lesson entity) {
-        return new LessonDto(entity.getLessonId(), entity.getCourseId(), entity.getName(),
+        return new LessonDto(entity.getLessonId(), entity.getCourse().getCourseId(), entity.getName(),
                 entity.getChapter(), entity.getContent());
-    }
-
-    public Lesson toEntity() {
-        return new Lesson(lessonId, courseId, name, chapter, content);
     }
 
     public Long getLessonId() {

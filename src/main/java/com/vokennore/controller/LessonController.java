@@ -36,4 +36,12 @@ public class LessonController extends BaseController {
     public void delete(Long lessonId) {
         lessonService.delete(lessonId);
     }
+
+    public String getByCourseId(Long courseId) {
+        return toJson(lessonService.getByCourseId(courseId));
+    }
+
+    public String countTasks(Long lessonId) {
+        return toJson(lessonService.countTasks(lessonId));
+    }
 }

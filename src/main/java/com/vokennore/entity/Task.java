@@ -1,18 +1,38 @@
 package com.vokennore.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "tasks")
 public class Task {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "task_id")
     private Long taskId;
-    private Long lessonId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "lesson_id", nullable = false)
+    private Lesson lesson;
+
     private String content;
+
+    @Column(name = "rightanswer")
     private String rightAnswer;
 
     public Task() {
     }
 
-    public Task(Long taskId, Long lessonId, String content, String rightAnswer) {
-        this.taskId = taskId;
-        this.lessonId = lessonId;
+    public Task(Lesson lesson, String content, String rightAnswer) {
+        this.lesson = lesson;
         this.content = content;
         this.rightAnswer = rightAnswer;
     }
@@ -25,12 +45,12 @@ public class Task {
         this.taskId = taskId;
     }
 
-    public Long getLessonId() {
-        return lessonId;
+    public Lesson getLesson() {
+        return lesson;
     }
 
-    public void setLessonId(Long lessonId) {
-        this.lessonId = lessonId;
+    public void setLesson(Lesson lesson) {
+        this.lesson = lesson;
     }
 
     public String getContent() {
