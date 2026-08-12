@@ -11,9 +11,9 @@ public interface HomeworkRepository {
 
     Homework update(Homework homework);
 
-    Optional<Homework> findById(Long lessonId);
+    Optional<Homework> findById(Long id);
 
     List<Homework> findAll();
 
-    void deleteById(Long lessonId);
+    void deleteById(Long id);
 }

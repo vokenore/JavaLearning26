@@ -19,7 +19,7 @@ public class UserDto {
     }
 
     public static UserDto fromEntity(User entity) {
-        return new UserDto(entity.getUserId(), entity.getEmail(), entity.getRole());
+        return new UserDto(entity.getId(), entity.getEmail(), entity.getRole());
     }
 
     public Long getUserId() {

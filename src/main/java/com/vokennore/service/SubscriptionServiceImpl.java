@@ -5,11 +5,11 @@ import com.vokennore.entity.Course;
 import com.vokennore.entity.Lesson;
 import com.vokennore.entity.Subscription;
 import com.vokennore.entity.User;
+import com.vokennore.exception.NotFoundException;
 import com.vokennore.repository.CourseRepository;
 import com.vokennore.repository.LessonRepository;
 import com.vokennore.repository.SubscriptionRepository;
 import com.vokennore.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class SubscriptionServiceImpl implements SubscriptionService {
 
     private final SubscriptionRepository subscriptionRepository;
@@ -24,7 +25,6 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     private final CourseRepository courseRepository;
     private final LessonRepository lessonRepository;
 
-    @Autowired
     public SubscriptionServiceImpl(SubscriptionRepository subscriptionRepository, UserRepository userRepository,
                                     CourseRepository courseRepository, LessonRepository lessonRepository) {
         this.subscriptionRepository = subscriptionRepository;
@@ -42,15 +42,13 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public SubscriptionDto getById(Long userId, Long courseId) {
         return subscriptionRepository.findById(userId, courseId)
                 .map(SubscriptionDto::fromEntity)
-                .orElseThrow(() -> new RuntimeException("Subscription not found: " + userId + "/" + courseId));
+                .orElseThrow(() -> new NotFoundException(userId + "/" + courseId));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<SubscriptionDto> getAll() {
         return subscriptionRepository.findAll().stream()
                 .map(SubscriptionDto::fromEntity)
@@ -61,7 +59,7 @@ public class SubscriptionServiceImpl implements SubscriptionService {
     @Transactional
     public SubscriptionDto update(Long userId, Long courseId, SubscriptionDto dto) {
         Subscription existing = subscriptionRepository.findById(userId, courseId)
-                .orElseThrow(() -> new RuntimeException("Subscription not found: " + userId + "/" + courseId));
+                .orElseThrow(() -> new NotFoundException(userId + "/" + courseId));
         existing.setCurrentLesson(dto.getCurrentLesson() != null ? lessonRepository.getReference(dto.getCurrentLesson()) : null);
         existing.setStartDate(dto.getStartDate());
         existing.setIsFinished(dto.getIsFinished());

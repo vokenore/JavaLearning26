@@ -8,11 +8,11 @@ public interface HomeworkService {
 
     HomeworkDto create(HomeworkDto dto);
 
-    HomeworkDto getById(Long lessonId);
+    HomeworkDto getById(Long id);
 
     List<HomeworkDto> getAll();
 
-    HomeworkDto update(Long lessonId, HomeworkDto dto);
+    HomeworkDto update(Long id, HomeworkDto dto);
 
-    void delete(Long lessonId);
+    void delete(Long id);
 }

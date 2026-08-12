@@ -5,7 +5,6 @@ import com.vokennore.dto.UserCreateDto;
 import com.vokennore.dto.UserDto;
 import com.vokennore.entity.Role;
 import com.vokennore.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -13,7 +12,6 @@ public class UserController extends BaseController {
 
     private final UserService userService;
 
-    @Autowired
     public UserController(UserService userService, ObjectMapper objectMapper) {
         super(objectMapper);
         this.userService = userService;

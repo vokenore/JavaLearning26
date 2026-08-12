@@ -49,7 +49,6 @@ public class TestJpaConfig {
 
         Properties jpaProperties = new Properties();
         jpaProperties.put("hibernate.hbm2ddl.auto", "create-drop");
-        jpaProperties.put("hibernate.dialect", "org.hibernate.dialect.H2Dialect");
         factoryBean.setJpaProperties(jpaProperties);
 
         return factoryBean;

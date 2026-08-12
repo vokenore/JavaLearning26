@@ -11,9 +11,9 @@ public interface UserProfileRepository {
 
     UserProfile update(UserProfile profile);
 
-    Optional<UserProfile> findById(Long userId);
+    Optional<UserProfile> findById(Long id);
 
     List<UserProfile> findAll();
 
-    void deleteById(Long userId);
+    void deleteById(Long id);
 }

@@ -1,17 +1,15 @@
 package com.vokennore.repository;
 
-import com.vokennore.dao.AbstractDao;
 import com.vokennore.entity.Role;
 import com.vokennore.entity.User;
 import jakarta.persistence.EntityGraph;
+import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 import org.springframework.stereotype.Repository;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Repository
@@ -33,9 +31,11 @@ public class JpaUserRepository extends AbstractDao<User, Long> implements UserRe
     @Override
     public Optional<User> findByIdWithSubscriptions(Long userId) {
         EntityGraph<?> entityGraph = getEntityManager().getEntityGraph("User.subscriptionsAsStudent");
-        Map<String, Object> hints = new HashMap<>();
-        hints.put("jakarta.persistence.fetchgraph", entityGraph);
-        User user = getEntityManager().find(User.class, userId, hints);
-        return Optional.ofNullable(user);
+        TypedQuery<User> query = getEntityManager().createQuery(
+                "SELECT u FROM User u WHERE u.id = :userId", User.class);
+        query.setParameter("userId", userId);
+        query.setHint("jakarta.persistence.fetchgraph", entityGraph);
+        List<User> results = query.getResultList();
+        return results.stream().findFirst();
     }
 }

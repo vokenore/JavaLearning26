@@ -22,7 +22,7 @@ public class LessonDto {
     }
 
     public static LessonDto fromEntity(Lesson entity) {
-        return new LessonDto(entity.getLessonId(), entity.getCourse().getCourseId(), entity.getName(),
+        return new LessonDto(entity.getId(), entity.getCourse().getId(), entity.getName(),
                 entity.getChapter(), entity.getContent());
     }
 

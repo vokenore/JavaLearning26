@@ -4,13 +4,15 @@ import com.vokennore.config.TestJpaConfig;
 import com.vokennore.entity.Course;
 import com.vokennore.entity.Difficulty;
 import com.vokennore.entity.Lesson;
-import com.vokennore.entity.Task;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.annotation.Commit;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.jdbc.Sql;
+import org.springframework.test.context.jdbc.SqlGroup;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +24,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = TestJpaConfig.class)
 @Transactional
+@Commit
+@SqlGroup({
+        @Sql(scripts = "classpath:sql/lesson-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:sql/lesson-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+})
 class JpaLessonRepositoryTest {
 
     @Autowired
@@ -30,9 +37,6 @@ class JpaLessonRepositoryTest {
     @Autowired
     private CourseRepository courseRepository;
 
-    @Autowired
-    private TaskRepository taskRepository;
-
     @PersistenceContext
     private EntityManager entityManager;
 
@@ -40,32 +44,21 @@ class JpaLessonRepositoryTest {
     void savesAndFindsLessonById() {
         Course course = courseRepository.save(new Course(null, "Course A", Difficulty.EASY, "desc"));
         Lesson lesson = lessonRepository.save(new Lesson(course, "Lesson A", 1, "content"));
+        entityManager.flush();
 
-        assertTrue(lessonRepository.findById(lesson.getLessonId()).isPresent());
+        assertTrue(lessonRepository.findById(lesson.getId()).isPresent());
     }
 
     @Test
     void findsLessonsByCourseIdUsingJpql() {
-        Course course = courseRepository.save(new Course(null, "Course B", Difficulty.MEDIUM, "desc"));
-        lessonRepository.save(new Lesson(course, "Lesson 1", 1, "content 1"));
-        lessonRepository.save(new Lesson(course, "Lesson 2", 2, "content 2"));
-
-        List<Lesson> lessons = lessonRepository.findByCourseId(course.getCourseId());
+        List<Lesson> lessons = lessonRepository.findByCourseId(2001L);
 
         assertEquals(2, lessons.size());
     }
 
     @Test
     void fetchesLessonWithTasksUsingJpqlFetchJoin() {
-        Course course = courseRepository.save(new Course(null, "Course C", Difficulty.HARD, "desc"));
-        Lesson lesson = lessonRepository.save(new Lesson(course, "Lesson with tasks", 1, "content"));
-        taskRepository.save(new Task(lesson, "Task 1", "Answer 1"));
-        taskRepository.save(new Task(lesson, "Task 2", "Answer 2"));
-
-        entityManager.flush();
-        entityManager.clear();
-
-        Lesson fetched = lessonRepository.findByIdWithTasks(lesson.getLessonId()).orElseThrow();
+        Lesson fetched = lessonRepository.findByIdWithTasks(2003L).orElseThrow();
 
         assertEquals(2, fetched.getTasks().size());
     }

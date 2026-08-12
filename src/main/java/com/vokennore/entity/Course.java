@@ -21,8 +21,7 @@ public class Course {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "course_id")
-    private Long courseId;
+    private Long id;
 
     @Column(nullable = false)
     private String name;
@@ -44,19 +43,19 @@ public class Course {
     public Course() {
     }
 
-    public Course(Long courseId, String name, Difficulty difficulty, String description) {
-        this.courseId = courseId;
+    public Course(Long id, String name, Difficulty difficulty, String description) {
+        this.id = id;
         this.name = name;
         this.difficulty = difficulty;
         this.description = description;
     }
 
-    public Long getCourseId() {
-        return courseId;
+    public Long getId() {
+        return id;
     }
 
-    public void setCourseId(Long courseId) {
-        this.courseId = courseId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {

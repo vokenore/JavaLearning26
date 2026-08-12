@@ -1,15 +1,14 @@
 package com.vokennore.repository;
 
-import com.vokennore.dao.AbstractDao;
 import com.vokennore.entity.Subscription;
-import com.vokennore.entity.SubscriptionId;
+import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class JpaSubscriptionRepository extends AbstractDao<Subscription, SubscriptionId> implements SubscriptionRepository {
+public class JpaSubscriptionRepository extends AbstractDao<Subscription, Long> implements SubscriptionRepository {
 
     public JpaSubscriptionRepository() {
         super(Subscription.class);
@@ -17,16 +16,16 @@ public class JpaSubscriptionRepository extends AbstractDao<Subscription, Subscri
 
     @Override
     public Optional<Subscription> findById(Long userId, Long courseId) {
-        return findById(new SubscriptionId(userId, courseId));
-    }
-
-    @Override
-    public List<Subscription> findAll() {
-        return super.findAll();
+        TypedQuery<Subscription> query = getEntityManager().createQuery(
+                "SELECT s FROM Subscription s WHERE s.student.id = :userId AND s.course.id = :courseId", Subscription.class);
+        query.setParameter("userId", userId);
+        query.setParameter("courseId", courseId);
+        List<Subscription> results = query.getResultList();
+        return results.stream().findFirst();
     }
 
     @Override
     public void deleteById(Long userId, Long courseId) {
-        deleteById(new SubscriptionId(userId, courseId));
+        findById(userId, courseId).ifPresent(this::delete);
     }
 }

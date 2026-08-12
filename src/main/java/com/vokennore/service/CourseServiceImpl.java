@@ -3,8 +3,8 @@ package com.vokennore.service;
 import com.vokennore.dto.CourseDto;
 import com.vokennore.entity.Course;
 import com.vokennore.entity.Difficulty;
+import com.vokennore.exception.NotFoundException;
 import com.vokennore.repository.CourseRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,11 +12,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class CourseServiceImpl implements CourseService {
 
     private final CourseRepository courseRepository;
 
-    @Autowired
     public CourseServiceImpl(CourseRepository courseRepository) {
         this.courseRepository = courseRepository;
     }
@@ -30,15 +30,13 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public CourseDto getById(Long courseId) {
         return courseRepository.findById(courseId)
                 .map(CourseDto::fromEntity)
-                .orElseThrow(() -> new RuntimeException("Course not found: " + courseId));
+                .orElseThrow(() -> new NotFoundException(courseId));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<CourseDto> getAll() {
         return courseRepository.findAll().stream()
                 .map(CourseDto::fromEntity)
@@ -49,7 +47,7 @@ public class CourseServiceImpl implements CourseService {
     @Transactional
     public CourseDto update(Long courseId, CourseDto dto) {
         Course existing = courseRepository.findById(courseId)
-                .orElseThrow(() -> new RuntimeException("Course not found: " + courseId));
+                .orElseThrow(() -> new NotFoundException(courseId));
         existing.setName(dto.getName());
         existing.setDifficulty(dto.getDifficulty());
         existing.setDescription(dto.getDescription());
@@ -64,7 +62,6 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<CourseDto> getByDifficulty(Difficulty difficulty) {
         return courseRepository.findByDifficulty(difficulty).stream()
                 .map(CourseDto::fromEntity)
@@ -72,10 +69,9 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public int countLessons(Long courseId) {
         Course course = courseRepository.findByIdWithLessons(courseId)
-                .orElseThrow(() -> new RuntimeException("Course not found: " + courseId));
+                .orElseThrow(() -> new NotFoundException(courseId));
         return course.getLessons().size();
     }
 }

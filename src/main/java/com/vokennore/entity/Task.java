@@ -16,8 +16,7 @@ public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "task_id")
-    private Long taskId;
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "lesson_id", nullable = false)
@@ -25,7 +24,7 @@ public class Task {
 
     private String content;
 
-    @Column(name = "rightanswer")
+    @Column(name = "right_answer")
     private String rightAnswer;
 
     public Task() {
@@ -37,12 +36,12 @@ public class Task {
         this.rightAnswer = rightAnswer;
     }
 
-    public Long getTaskId() {
-        return taskId;
+    public Long getId() {
+        return id;
     }
 
-    public void setTaskId(Long taskId) {
-        this.taskId = taskId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Lesson getLesson() {

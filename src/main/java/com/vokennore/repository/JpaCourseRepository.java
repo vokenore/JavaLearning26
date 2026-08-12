@@ -1,6 +1,5 @@
 package com.vokennore.repository;
 
-import com.vokennore.dao.AbstractDao;
 import com.vokennore.entity.Course;
 import com.vokennore.entity.Difficulty;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -34,8 +33,9 @@ public class JpaCourseRepository extends AbstractDao<Course, Long> implements Co
         CriteriaQuery<Course> criteriaQuery = criteriaBuilder.createQuery(Course.class);
         Root<Course> root = criteriaQuery.from(Course.class);
         root.fetch("lessons", JoinType.LEFT);
-        criteriaQuery.where(criteriaBuilder.equal(root.get("courseId"), courseId));
+        criteriaQuery.where(criteriaBuilder.equal(root.get("id"), courseId));
         criteriaQuery.distinct(true);
-        return getEntityManager().createQuery(criteriaQuery).getResultStream().findFirst();
+        List<Course> results = getEntityManager().createQuery(criteriaQuery).getResultList();
+        return results.stream().findFirst();
     }
 }

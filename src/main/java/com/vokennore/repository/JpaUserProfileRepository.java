@@ -1,6 +1,5 @@
 package com.vokennore.repository;
 
-import com.vokennore.dao.AbstractDao;
 import com.vokennore.entity.UserProfile;
 import org.springframework.stereotype.Repository;
 

@@ -1,21 +1,20 @@
 package com.vokennore.repository;
 
 import com.vokennore.config.TestJpaConfig;
-import com.vokennore.entity.Course;
-import com.vokennore.entity.Difficulty;
 import com.vokennore.entity.Role;
-import com.vokennore.entity.Subscription;
 import com.vokennore.entity.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.annotation.Commit;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.jdbc.Sql;
+import org.springframework.test.context.jdbc.SqlGroup;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,16 +24,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = TestJpaConfig.class)
 @Transactional
+@Commit
+@SqlGroup({
+        @Sql(scripts = "classpath:sql/user-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:sql/user-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+})
 class JpaUserRepositoryTest {
 
     @Autowired
     private UserRepository userRepository;
-
-    @Autowired
-    private CourseRepository courseRepository;
-
-    @Autowired
-    private SubscriptionRepository subscriptionRepository;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -42,8 +40,9 @@ class JpaUserRepositoryTest {
     @Test
     void savesAndFindsUserById() {
         User user = userRepository.save(new User(null, "test@example.com", "pass", Role.STUDENT));
+        entityManager.flush();
 
-        Optional<User> found = userRepository.findById(user.getUserId());
+        Optional<User> found = userRepository.findById(user.getId());
 
         assertTrue(found.isPresent());
         assertEquals("test@example.com", found.get().getEmail());
@@ -51,34 +50,23 @@ class JpaUserRepositoryTest {
 
     @Test
     void deletesUserById() {
-        User user = userRepository.save(new User(null, "delete-me@example.com", "pass", Role.STUDENT));
-        Long id = user.getUserId();
+        userRepository.deleteById(3003L);
+        entityManager.flush();
 
-        userRepository.deleteById(id);
-
-        assertTrue(userRepository.findById(id).isEmpty());
+        assertTrue(userRepository.findById(3003L).isEmpty());
     }
 
     @Test
     void findsUsersByRoleUsingCriteriaApi() {
-        userRepository.save(new User(null, "student1@example.com", "pass", Role.STUDENT));
-        userRepository.save(new User(null, "mentor1@example.com", "pass", Role.MENTOR));
-
         List<User> students = userRepository.findByRole(Role.STUDENT);
 
         assertTrue(students.stream().allMatch(u -> u.getRole() == Role.STUDENT));
+        assertTrue(students.stream().anyMatch(u -> u.getId().equals(3001L)));
     }
 
     @Test
     void fetchesUserWithSubscriptionsUsingEntityGraph() {
-        User student = userRepository.save(new User(null, "graph-student@example.com", "pass", Role.STUDENT));
-        Course course = courseRepository.save(new Course(null, "Graph course", Difficulty.EASY, "desc"));
-        subscriptionRepository.save(new Subscription(student, course, null, LocalDate.now(), false, null));
-
-        entityManager.flush();
-        entityManager.clear();
-
-        User fetched = userRepository.findByIdWithSubscriptions(student.getUserId()).orElseThrow();
+        User fetched = userRepository.findByIdWithSubscriptions(3004L).orElseThrow();
 
         assertEquals(1, fetched.getSubscriptionsAsStudent().size());
     }

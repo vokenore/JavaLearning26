@@ -1,12 +1,13 @@
 package com.vokennore.entity;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
@@ -15,27 +16,26 @@ import java.time.LocalDate;
 @Table(name = "subscriptions")
 public class Subscription {
 
-    @EmbeddedId
-    private SubscriptionId id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("userId")
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User student;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("courseId")
-    @JoinColumn(name = "course_id")
+    @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "current_lesson")
     private Lesson currentLesson;
 
-    @Column(name = "startdate")
+    @Column(name = "start_date")
     private LocalDate startDate;
 
-    @Column(name = "isfinished")
+    @Column(name = "is_finished")
     private Boolean isFinished;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -47,7 +47,6 @@ public class Subscription {
 
     public Subscription(User student, Course course, Lesson currentLesson,
                          LocalDate startDate, Boolean isFinished, User mentor) {
-        this.id = new SubscriptionId(student.getUserId(), course.getCourseId());
         this.student = student;
         this.course = course;
         this.currentLesson = currentLesson;
@@ -56,7 +55,7 @@ public class Subscription {
         this.mentor = mentor;
     }
 
-    public SubscriptionId getId() {
+    public Long getId() {
         return id;
     }
 

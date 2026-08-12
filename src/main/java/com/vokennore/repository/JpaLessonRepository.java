@@ -1,6 +1,5 @@
 package com.vokennore.repository;
 
-import com.vokennore.dao.AbstractDao;
 import com.vokennore.entity.Lesson;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
@@ -18,7 +17,7 @@ public class JpaLessonRepository extends AbstractDao<Lesson, Long> implements Le
     @Override
     public List<Lesson> findByCourseId(Long courseId) {
         TypedQuery<Lesson> query = getEntityManager().createQuery(
-                "SELECT l FROM Lesson l WHERE l.course.courseId = :courseId", Lesson.class);
+                "SELECT l FROM Lesson l WHERE l.course.id = :courseId", Lesson.class);
         query.setParameter("courseId", courseId);
         return query.getResultList();
     }
@@ -26,8 +25,9 @@ public class JpaLessonRepository extends AbstractDao<Lesson, Long> implements Le
     @Override
     public Optional<Lesson> findByIdWithTasks(Long lessonId) {
         TypedQuery<Lesson> query = getEntityManager().createQuery(
-                "SELECT DISTINCT l FROM Lesson l LEFT JOIN FETCH l.tasks WHERE l.lessonId = :lessonId", Lesson.class);
+                "SELECT DISTINCT l FROM Lesson l LEFT JOIN FETCH l.tasks WHERE l.id = :lessonId", Lesson.class);
         query.setParameter("lessonId", lessonId);
-        return query.getResultStream().findFirst();
+        List<Lesson> results = query.getResultList();
+        return results.stream().findFirst();
     }
 }

@@ -3,15 +3,17 @@ package com.vokennore.repository;
 import com.vokennore.config.TestJpaConfig;
 import com.vokennore.entity.Course;
 import com.vokennore.entity.Difficulty;
-import com.vokennore.entity.Lesson;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.annotation.Commit;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.jdbc.Sql;
+import org.springframework.test.context.jdbc.SqlGroup;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,13 +25,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = TestJpaConfig.class)
 @Transactional
+@Commit
+@SqlGroup({
+        @Sql(scripts = "classpath:sql/course-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:sql/course-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
+})
 class JpaCourseRepositoryTest {
 
     @Autowired
     private CourseRepository courseRepository;
-
-    @Autowired
-    private LessonRepository lessonRepository;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -38,8 +42,9 @@ class JpaCourseRepositoryTest {
     void savesAndFindsCourseById() {
         Course course = new Course(null, "Java Basics", Difficulty.EASY, "Intro course");
         Course saved = courseRepository.save(course);
+        entityManager.flush();
 
-        Optional<Course> found = courseRepository.findById(saved.getCourseId());
+        Optional<Course> found = courseRepository.findById(saved.getId());
 
         assertTrue(found.isPresent());
         assertEquals("Java Basics", found.get().getName());
@@ -47,30 +52,26 @@ class JpaCourseRepositoryTest {
 
     @Test
     void updatesCourse() {
-        Course course = courseRepository.save(new Course(null, "Old Name", Difficulty.EASY, "Old description"));
+        Course course = courseRepository.findById(1001L).orElseThrow();
 
-        course.setName("New Name");
+        course.setName("Updated Course Name");
         courseRepository.update(course);
+        entityManager.flush();
 
-        Course reloaded = courseRepository.findById(course.getCourseId()).orElseThrow();
-        assertEquals("New Name", reloaded.getName());
+        Course reloaded = courseRepository.findById(1001L).orElseThrow();
+        assertEquals("Updated Course Name", reloaded.getName());
     }
 
     @Test
     void deletesCourseById() {
-        Course course = courseRepository.save(new Course(null, "Temp Course", Difficulty.HARD, "To delete"));
-        Long id = course.getCourseId();
+        courseRepository.deleteById(1002L);
+        entityManager.flush();
 
-        courseRepository.deleteById(id);
-
-        assertTrue(courseRepository.findById(id).isEmpty());
+        assertTrue(courseRepository.findById(1002L).isEmpty());
     }
 
     @Test
     void findsCoursesByDifficultyUsingCriteriaApi() {
-        courseRepository.save(new Course(null, "Easy course", Difficulty.EASY, "d1"));
-        courseRepository.save(new Course(null, "Hard course", Difficulty.HARD, "d2"));
-
         List<Course> easyCourses = courseRepository.findByDifficulty(Difficulty.EASY);
 
         assertFalse(easyCourses.isEmpty());
@@ -79,14 +80,7 @@ class JpaCourseRepositoryTest {
 
     @Test
     void fetchesCourseWithLessonsUsingCriteriaApiFetch() {
-        Course course = courseRepository.save(new Course(null, "Course with lessons", Difficulty.MEDIUM, "desc"));
-        lessonRepository.save(new Lesson(course, "Lesson 1", 1, "content 1"));
-        lessonRepository.save(new Lesson(course, "Lesson 2", 2, "content 2"));
-
-        entityManager.flush();
-        entityManager.clear();
-
-        Course fetched = courseRepository.findByIdWithLessons(course.getCourseId()).orElseThrow();
+        Course fetched = courseRepository.findByIdWithLessons(1005L).orElseThrow();
 
         assertEquals(2, fetched.getLessons().size());
     }

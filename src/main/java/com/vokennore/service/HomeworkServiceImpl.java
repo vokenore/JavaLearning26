@@ -3,9 +3,9 @@ package com.vokennore.service;
 import com.vokennore.dto.HomeworkDto;
 import com.vokennore.entity.Homework;
 import com.vokennore.entity.Lesson;
+import com.vokennore.exception.NotFoundException;
 import com.vokennore.repository.HomeworkRepository;
 import com.vokennore.repository.LessonRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,12 +13,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class HomeworkServiceImpl implements HomeworkService {
 
     private final HomeworkRepository homeworkRepository;
     private final LessonRepository lessonRepository;
 
-    @Autowired
     public HomeworkServiceImpl(HomeworkRepository homeworkRepository, LessonRepository lessonRepository) {
         this.homeworkRepository = homeworkRepository;
         this.lessonRepository = lessonRepository;
@@ -34,15 +34,13 @@ public class HomeworkServiceImpl implements HomeworkService {
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public HomeworkDto getById(Long lessonId) {
-        return homeworkRepository.findById(lessonId)
+    public HomeworkDto getById(Long id) {
+        return homeworkRepository.findById(id)
                 .map(HomeworkDto::fromEntity)
-                .orElseThrow(() -> new RuntimeException("Homework not found: " + lessonId));
+                .orElseThrow(() -> new NotFoundException(id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<HomeworkDto> getAll() {
         return homeworkRepository.findAll().stream()
                 .map(HomeworkDto::fromEntity)
@@ -51,9 +49,10 @@ public class HomeworkServiceImpl implements HomeworkService {
 
     @Override
     @Transactional
-    public HomeworkDto update(Long lessonId, HomeworkDto dto) {
-        Homework existing = homeworkRepository.findById(lessonId)
-                .orElseThrow(() -> new RuntimeException("Homework not found: " + lessonId));
+    public HomeworkDto update(Long id, HomeworkDto dto) {
+        Homework existing = homeworkRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(id));
+        existing.setLesson(lessonRepository.getReference(dto.getLessonId()));
         existing.setContent(dto.getContent());
         existing.setAnswer(dto.getAnswer());
         Homework updated = homeworkRepository.update(existing);
@@ -62,7 +61,7 @@ public class HomeworkServiceImpl implements HomeworkService {
 
     @Override
     @Transactional
-    public void delete(Long lessonId) {
-        homeworkRepository.deleteById(lessonId);
+    public void delete(Long id) {
+        homeworkRepository.deleteById(id);
     }
 }

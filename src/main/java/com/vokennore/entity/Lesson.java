@@ -1,6 +1,5 @@
 package com.vokennore.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -20,8 +19,7 @@ public class Lesson {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "lesson_id")
-    private Long lessonId;
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "course_id", nullable = false)
@@ -46,12 +44,12 @@ public class Lesson {
         this.content = content;
     }
 
-    public Long getLessonId() {
-        return lessonId;
+    public Long getId() {
+        return id;
     }
 
-    public void setLessonId(Long lessonId) {
-        this.lessonId = lessonId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Course getCourse() {

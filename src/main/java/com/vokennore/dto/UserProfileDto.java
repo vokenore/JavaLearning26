@@ -4,6 +4,7 @@ import com.vokennore.entity.UserProfile;
 
 public class UserProfileDto {
 
+    private Long id;
     private Long userId;
     private String avatarUrl;
     private String phoneNumber;
@@ -13,7 +14,8 @@ public class UserProfileDto {
     public UserProfileDto() {
     }
 
-    public UserProfileDto(Long userId, String avatarUrl, String phoneNumber, String firstName, String lastName) {
+    public UserProfileDto(Long id, Long userId, String avatarUrl, String phoneNumber, String firstName, String lastName) {
+        this.id = id;
         this.userId = userId;
         this.avatarUrl = avatarUrl;
         this.phoneNumber = phoneNumber;
@@ -22,8 +24,16 @@ public class UserProfileDto {
     }
 
     public static UserProfileDto fromEntity(UserProfile entity) {
-        return new UserProfileDto(entity.getUserId(), entity.getAvatarUrl(), entity.getPhoneNumber(),
-                entity.getFirstName(), entity.getLastName());
+        return new UserProfileDto(entity.getId(), entity.getUser().getId(), entity.getAvatarUrl(),
+                entity.getPhoneNumber(), entity.getFirstName(), entity.getLastName());
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getUserId() {

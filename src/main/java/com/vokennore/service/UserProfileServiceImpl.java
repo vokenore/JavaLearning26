@@ -3,9 +3,9 @@ package com.vokennore.service;
 import com.vokennore.dto.UserProfileDto;
 import com.vokennore.entity.User;
 import com.vokennore.entity.UserProfile;
+import com.vokennore.exception.NotFoundException;
 import com.vokennore.repository.UserProfileRepository;
 import com.vokennore.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,12 +13,12 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class UserProfileServiceImpl implements UserProfileService {
 
     private final UserProfileRepository userProfileRepository;
     private final UserRepository userRepository;
 
-    @Autowired
     public UserProfileServiceImpl(UserProfileRepository userProfileRepository, UserRepository userRepository) {
         this.userProfileRepository = userProfileRepository;
         this.userRepository = userRepository;
@@ -35,15 +35,13 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public UserProfileDto getById(Long userId) {
-        return userProfileRepository.findById(userId)
+    public UserProfileDto getById(Long id) {
+        return userProfileRepository.findById(id)
                 .map(UserProfileDto::fromEntity)
-                .orElseThrow(() -> new RuntimeException("UserProfile not found: " + userId));
+                .orElseThrow(() -> new NotFoundException(id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<UserProfileDto> getAll() {
         return userProfileRepository.findAll().stream()
                 .map(UserProfileDto::fromEntity)
@@ -52,9 +50,10 @@ public class UserProfileServiceImpl implements UserProfileService {
 
     @Override
     @Transactional
-    public UserProfileDto update(Long userId, UserProfileDto dto) {
-        UserProfile existing = userProfileRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("UserProfile not found: " + userId));
+    public UserProfileDto update(Long id, UserProfileDto dto) {
+        UserProfile existing = userProfileRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(id));
+        existing.setUser(userRepository.getReference(dto.getUserId()));
         existing.setAvatarUrl(dto.getAvatarUrl());
         existing.setPhoneNumber(dto.getPhoneNumber());
         existing.setFirstName(dto.getFirstName());
@@ -65,7 +64,7 @@ public class UserProfileServiceImpl implements UserProfileService {
 
     @Override
     @Transactional
-    public void delete(Long userId) {
-        userProfileRepository.deleteById(userId);
+    public void delete(Long id) {
+        userProfileRepository.deleteById(id);
     }
 }
