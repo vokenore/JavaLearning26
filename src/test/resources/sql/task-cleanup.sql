@@ -1,0 +1,4 @@
+DELETE FROM tasks WHERE id = 5001;
+DELETE FROM tasks WHERE lesson_id = 5001;
+DELETE FROM lessons WHERE id = 5001;
+DELETE FROM courses WHERE id = 5001;

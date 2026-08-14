@@ -2,6 +2,7 @@ package com.vokennore.repository;
 
 import com.vokennore.config.TestJpaConfig;
 import com.vokennore.entity.Role;
+import com.vokennore.entity.Subscription;
 import com.vokennore.entity.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -16,9 +17,8 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ExtendWith(SpringExtension.class)
@@ -42,10 +42,13 @@ class JpaUserRepositoryTest {
         User user = userRepository.save(new User(null, "test@example.com", "pass", Role.STUDENT));
         entityManager.flush();
 
-        Optional<User> found = userRepository.findById(user.getId());
+        User found = userRepository.findById(user.getId()).orElseThrow();
 
-        assertTrue(found.isPresent());
-        assertEquals("test@example.com", found.get().getEmail());
+        User expected = new User(null, "test@example.com", "pass", Role.STUDENT);
+        assertThat(found)
+                .usingRecursiveComparison()
+                .comparingOnlyFields("email", "password", "role")
+                .isEqualTo(expected);
     }
 
     @Test
@@ -61,13 +64,26 @@ class JpaUserRepositoryTest {
         List<User> students = userRepository.findByRole(Role.STUDENT);
 
         assertTrue(students.stream().allMatch(u -> u.getRole() == Role.STUDENT));
-        assertTrue(students.stream().anyMatch(u -> u.getId().equals(3001L)));
+
+        User found = students.stream()
+                .filter(u -> u.getId().equals(3001L))
+                .findFirst()
+                .orElseThrow();
+        User expected = new User(null, "fixture-student1@example.com", "pass", Role.STUDENT);
+        assertThat(found)
+                .usingRecursiveComparison()
+                .comparingOnlyFields("email", "password", "role")
+                .isEqualTo(expected);
     }
 
     @Test
     void fetchesUserWithSubscriptionsUsingEntityGraph() {
         User fetched = userRepository.findByIdWithSubscriptions(3004L).orElseThrow();
 
-        assertEquals(1, fetched.getSubscriptionsAsStudent().size());
+        assertThat(fetched.getSubscriptionsAsStudent()).hasSize(1);
+
+        Subscription subscription = fetched.getSubscriptionsAsStudent().get(0);
+        assertThat(subscription.getCourse().getId()).isEqualTo(3001L);
+        assertThat(subscription.getIsFinished()).isFalse();
     }
 }
