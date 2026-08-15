@@ -9,6 +9,8 @@ public interface SubscriptionRepository {
 
     Subscription save(Subscription subscription);
 
+    Subscription update(Subscription subscription);
+
     Optional<Subscription> findById(Long userId, Long courseId);
 
     List<Subscription> findAll();

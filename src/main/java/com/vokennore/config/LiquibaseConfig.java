@@ -30,9 +30,7 @@ public class LiquibaseConfig {
 
     @Bean
     public Liquibase liquibase() {
-        Connection connection = null;
-        try {
-            connection = dataSource.getConnection();
+        try (Connection connection = dataSource.getConnection()) {
             Database database = DatabaseFactory.getInstance()
                     .findCorrectDatabaseImplementation(new JdbcConnection(connection));
             Liquibase liquibase = new Liquibase(changeLogPath, new ClassLoaderResourceAccessor(), database);
@@ -40,13 +38,6 @@ public class LiquibaseConfig {
             return liquibase;
         } catch (SQLException | LiquibaseException e) {
             throw new RuntimeException(e);
-        } finally {
-            if (connection != null) {
-                try {
-                    connection.close();
-                } catch (SQLException ignored) {
-                }
-            }
         }
     }
 }

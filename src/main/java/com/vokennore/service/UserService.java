@@ -2,6 +2,7 @@ package com.vokennore.service;
 
 import com.vokennore.dto.UserCreateDto;
 import com.vokennore.dto.UserDto;
+import com.vokennore.entity.Role;
 
 import java.util.List;
 
@@ -16,4 +17,8 @@ public interface UserService {
     UserDto update(Long userId, UserDto dto);
 
     void delete(Long userId);
+
+    List<UserDto> getByRole(Role role);
+
+    int countSubscriptionsAsStudent(Long userId);
 }

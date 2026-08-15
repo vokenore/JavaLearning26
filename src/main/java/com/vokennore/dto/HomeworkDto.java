@@ -4,6 +4,7 @@ import com.vokennore.entity.Homework;
 
 public class HomeworkDto {
 
+    private Long id;
     private Long lessonId;
     private String content;
     private String answer;
@@ -11,18 +12,23 @@ public class HomeworkDto {
     public HomeworkDto() {
     }
 
-    public HomeworkDto(Long lessonId, String content, String answer) {
+    public HomeworkDto(Long id, Long lessonId, String content, String answer) {
+        this.id = id;
         this.lessonId = lessonId;
         this.content = content;
         this.answer = answer;
     }
 
     public static HomeworkDto fromEntity(Homework entity) {
-        return new HomeworkDto(entity.getLessonId(), entity.getContent(), entity.getAnswer());
+        return new HomeworkDto(entity.getId(), entity.getLesson().getId(), entity.getContent(), entity.getAnswer());
     }
 
-    public Homework toEntity() {
-        return new Homework(lessonId, content, answer);
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getLessonId() {

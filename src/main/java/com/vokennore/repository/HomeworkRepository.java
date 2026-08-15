@@ -9,9 +9,11 @@ public interface HomeworkRepository {
 
     Homework save(Homework homework);
 
-    Optional<Homework> findById(Long lessonId);
+    Homework update(Homework homework);
+
+    Optional<Homework> findById(Long id);
 
     List<Homework> findAll();
 
-    void deleteById(Long lessonId);
+    void deleteById(Long id);
 }

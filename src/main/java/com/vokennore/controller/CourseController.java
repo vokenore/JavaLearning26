@@ -3,7 +3,6 @@ package com.vokennore.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.CourseDto;
 import com.vokennore.service.CourseService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -11,7 +10,6 @@ public class CourseController extends BaseController {
 
     private final CourseService courseService;
 
-    @Autowired
     public CourseController(CourseService courseService, ObjectMapper objectMapper) {
         super(objectMapper);
         this.courseService = courseService;

@@ -1,28 +1,61 @@
 package com.vokennore.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "courses")
 public class Course {
 
-    private Long courseId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
     private String name;
+
+    @Enumerated(EnumType.STRING)
     private Difficulty difficulty;
+
     private String description;
+
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+    private List<Lesson> lessons = new ArrayList<>();
+
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+    private List<Subscription> subscriptions = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "courses", fetch = FetchType.LAZY)
+    private List<User> students = new ArrayList<>();
 
     public Course() {
     }
 
-    public Course(Long courseId, String name, Difficulty difficulty, String description) {
-        this.courseId = courseId;
+    public Course(Long id, String name, Difficulty difficulty, String description) {
+        this.id = id;
         this.name = name;
         this.difficulty = difficulty;
         this.description = description;
     }
 
-    public Long getCourseId() {
-        return courseId;
+    public Long getId() {
+        return id;
     }
 
-    public void setCourseId(Long courseId) {
-        this.courseId = courseId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -47,5 +80,17 @@ public class Course {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public List<Lesson> getLessons() {
+        return lessons;
+    }
+
+    public List<Subscription> getSubscriptions() {
+        return subscriptions;
+    }
+
+    public List<User> getStudents() {
+        return students;
     }
 }

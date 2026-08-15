@@ -3,7 +3,6 @@ package com.vokennore.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.TaskDto;
 import com.vokennore.service.TaskService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -11,7 +10,6 @@ public class TaskController extends BaseController {
 
     private final TaskService taskService;
 
-    @Autowired
     public TaskController(TaskService taskService, ObjectMapper objectMapper) {
         super(objectMapper);
         this.taskService = taskService;

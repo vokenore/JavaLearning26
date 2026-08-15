@@ -15,4 +15,8 @@ public interface LessonService {
     LessonDto update(Long lessonId, LessonDto dto);
 
     void delete(Long lessonId);
+
+    List<LessonDto> getByCourseId(Long courseId);
+
+    int countTasks(Long lessonId);
 }

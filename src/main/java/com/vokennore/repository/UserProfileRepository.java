@@ -9,9 +9,11 @@ public interface UserProfileRepository {
 
     UserProfile save(UserProfile profile);
 
-    Optional<UserProfile> findById(Long userId);
+    UserProfile update(UserProfile profile);
+
+    Optional<UserProfile> findById(Long id);
 
     List<UserProfile> findAll();
 
-    void deleteById(Long userId);
+    void deleteById(Long id);
 }

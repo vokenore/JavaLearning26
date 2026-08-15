@@ -8,11 +8,11 @@ public interface UserProfileService {
 
     UserProfileDto create(UserProfileDto dto);
 
-    UserProfileDto getById(Long userId);
+    UserProfileDto getById(Long id);
 
     List<UserProfileDto> getAll();
 
-    UserProfileDto update(Long userId, UserProfileDto dto);
+    UserProfileDto update(Long id, UserProfileDto dto);
 
-    void delete(Long userId);
+    void delete(Long id);
 }
