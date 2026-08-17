@@ -1,41 +1,61 @@
 package com.vokennore.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.SubscriptionDto;
 import com.vokennore.service.SubscriptionService;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-public class SubscriptionController extends BaseController {
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/subscriptions")
+public class SubscriptionController {
 
     private final SubscriptionService subscriptionService;
 
-    public SubscriptionController(SubscriptionService subscriptionService, ObjectMapper objectMapper) {
-        super(objectMapper);
+    public SubscriptionController(SubscriptionService subscriptionService) {
         this.subscriptionService = subscriptionService;
     }
 
-    public String create(SubscriptionDto dto) {
-        return toJson(subscriptionService.create(dto));
+    @PostMapping
+    public SubscriptionDto create(@RequestBody SubscriptionDto dto) {
+        return subscriptionService.create(dto);
     }
 
-    public String getById(Long userId, Long courseId) {
-        return toJson(subscriptionService.getById(userId, courseId));
+    @GetMapping("/{userId}/{courseId}")
+    public SubscriptionDto getById(@PathVariable("userId") Long userId, @PathVariable("courseId") Long courseId) {
+        return subscriptionService.getById(userId, courseId);
     }
 
-    public String getAll() {
-        return toJson(subscriptionService.getAll());
+    @GetMapping
+    public List<SubscriptionDto> getAll() {
+        return subscriptionService.getAll();
     }
 
-    public String update(Long userId, Long courseId, SubscriptionDto dto) {
-        return toJson(subscriptionService.update(userId, courseId, dto));
+    @PutMapping("/{userId}/{courseId}")
+    public SubscriptionDto update(@PathVariable("userId") Long userId, @PathVariable("courseId") Long courseId,
+                                   @RequestBody SubscriptionDto dto) {
+        return subscriptionService.update(userId, courseId, dto);
     }
 
-    public void delete(Long userId, Long courseId) {
+    @DeleteMapping("/{userId}/{courseId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable("userId") Long userId, @PathVariable("courseId") Long courseId) {
         subscriptionService.delete(userId, courseId);
     }
 
-    public String enrollAndSetCurrentLesson(SubscriptionDto dto, Long currentLessonId) {
-        return toJson(subscriptionService.enrollAndSetCurrentLesson(dto, currentLessonId));
+    @PostMapping("/enroll")
+    public SubscriptionDto enrollAndSetCurrentLesson(@RequestBody SubscriptionDto dto,
+                                                       @RequestParam(value = "currentLessonId", required = false) Long currentLessonId) {
+        return subscriptionService.enrollAndSetCurrentLesson(dto, currentLessonId);
     }
 }

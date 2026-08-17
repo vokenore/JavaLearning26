@@ -1,37 +1,53 @@
 package com.vokennore.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.UserProfileDto;
 import com.vokennore.service.UserProfileService;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-public class UserProfileController extends BaseController {
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/user-profiles")
+public class UserProfileController {
 
     private final UserProfileService userProfileService;
 
-    public UserProfileController(UserProfileService userProfileService, ObjectMapper objectMapper) {
-        super(objectMapper);
+    public UserProfileController(UserProfileService userProfileService) {
         this.userProfileService = userProfileService;
     }
 
-    public String create(UserProfileDto dto) {
-        return toJson(userProfileService.create(dto));
+    @PostMapping
+    public UserProfileDto create(@RequestBody UserProfileDto dto) {
+        return userProfileService.create(dto);
     }
 
-    public String getById(Long id) {
-        return toJson(userProfileService.getById(id));
+    @GetMapping("/{id}")
+    public UserProfileDto getById(@PathVariable("id") Long id) {
+        return userProfileService.getById(id);
     }
 
-    public String getAll() {
-        return toJson(userProfileService.getAll());
+    @GetMapping
+    public List<UserProfileDto> getAll() {
+        return userProfileService.getAll();
     }
 
-    public String update(Long id, UserProfileDto dto) {
-        return toJson(userProfileService.update(id, dto));
+    @PutMapping("/{id}")
+    public UserProfileDto update(@PathVariable("id") Long id, @RequestBody UserProfileDto dto) {
+        return userProfileService.update(id, dto);
     }
 
-    public void delete(Long id) {
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable("id") Long id) {
         userProfileService.delete(id);
     }
 }
