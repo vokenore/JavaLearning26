@@ -2,7 +2,9 @@ package com.vokennore.controller;
 
 import com.vokennore.config.TestJpaConfig;
 import com.vokennore.config.WebConfig;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -29,6 +31,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         @Sql(scripts = "classpath:sql/lesson-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
         @Sql(scripts = "classpath:sql/lesson-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 })
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class LessonControllerIntegrationTest {
 
     @Autowired
@@ -36,10 +39,13 @@ class LessonControllerIntegrationTest {
 
     private MockMvc mockMvc;
 
+    @BeforeAll
+    void setUp() {
+        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+    }
+
     @Test
     void getByIdReturnsExistingLesson() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(get("/api/lessons/2001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Fixture Lesson 1"))
@@ -48,8 +54,6 @@ class LessonControllerIntegrationTest {
 
     @Test
     void updateReturnsUpdatedLesson() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         String requestBody = "{\"courseId\":2001,\"name\":\"Updated via MockMvc\",\"chapter\":9,\"content\":\"Updated\"}";
 
         mockMvc.perform(put("/api/lessons/2001")
@@ -62,8 +66,6 @@ class LessonControllerIntegrationTest {
 
     @Test
     void getAllByCourseIdFiltersResults() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(get("/api/lessons").param("courseId", "2001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2));
@@ -71,8 +73,6 @@ class LessonControllerIntegrationTest {
 
     @Test
     void countTasksReturnsCorrectCount() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(get("/api/lessons/2003/tasks-count"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").value(2));

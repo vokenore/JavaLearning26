@@ -2,7 +2,9 @@ package com.vokennore.controller;
 
 import com.vokennore.config.TestJpaConfig;
 import com.vokennore.config.WebConfig;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -30,6 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         @Sql(scripts = "classpath:sql/task-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
         @Sql(scripts = "classpath:sql/task-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 })
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class TaskControllerIntegrationTest {
 
     @Autowired
@@ -37,10 +40,13 @@ class TaskControllerIntegrationTest {
 
     private MockMvc mockMvc;
 
+    @BeforeAll
+    void setUp() {
+        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+    }
+
     @Test
     void getByIdReturnsExistingTask() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(get("/api/tasks/5001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").value("Existing task"))
@@ -49,8 +55,6 @@ class TaskControllerIntegrationTest {
 
     @Test
     void updateReturnsUpdatedTask() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         String requestBody = "{\"lessonId\":5001,\"content\":\"Updated via MockMvc\",\"rightAnswer\":\"Updated answer\"}";
 
         mockMvc.perform(put("/api/tasks/5001")
@@ -62,8 +66,6 @@ class TaskControllerIntegrationTest {
 
     @Test
     void deleteReturns204() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(delete("/api/tasks/5001"))
                 .andExpect(status().isNoContent());
 

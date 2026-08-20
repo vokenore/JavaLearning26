@@ -2,7 +2,9 @@ package com.vokennore.controller;
 
 import com.vokennore.config.TestJpaConfig;
 import com.vokennore.config.WebConfig;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -30,6 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         @Sql(scripts = "classpath:sql/homework-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
         @Sql(scripts = "classpath:sql/homework-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 })
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class HomeworkControllerIntegrationTest {
 
     @Autowired
@@ -37,10 +40,13 @@ class HomeworkControllerIntegrationTest {
 
     private MockMvc mockMvc;
 
+    @BeforeAll
+    void setUp() {
+        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+    }
+
     @Test
     void getByIdReturnsExistingHomework() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(get("/api/homeworks/6001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content").value("Existing homework"));
@@ -48,8 +54,6 @@ class HomeworkControllerIntegrationTest {
 
     @Test
     void createNewHomeworkForLessonWithoutOne() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         String requestBody = "{\"lessonId\":6002,\"content\":\"New homework\",\"answer\":\"New answer\"}";
 
         mockMvc.perform(post("/api/homeworks")
@@ -62,8 +66,6 @@ class HomeworkControllerIntegrationTest {
 
     @Test
     void deleteReturns204() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(delete("/api/homeworks/6001"))
                 .andExpect(status().isNoContent());
 

@@ -16,7 +16,6 @@
         <spring.version>6.1.14</spring.version>
         <jackson.version>2.17.0</jackson.version>
         <hibernate.version>6.4.4.Final</hibernate.version>
-        <tomcat.home>C:/Users/yulian/Desktop/javaint/apache-tomcat-10.1.57</tomcat.home>
     </properties>
 
     <dependencies>
@@ -43,11 +42,6 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-tx</artifactId>
-            <version>${spring.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-web</artifactId>
             <version>${spring.version}</version>
         </dependency>
         <dependency>
@@ -173,32 +167,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.cargo</groupId>
-                <artifactId>cargo-maven3-plugin</artifactId>
-                <version>1.10.13</version>
-                <configuration>
-                    <container>
-                        <containerId>tomcat10x</containerId>
-                        <type>installed</type>
-                        <home>${tomcat.home}</home>
-                    </container>
-                    <configuration>
-                        <type>existing</type>
-                        <home>${tomcat.home}</home>
-                    </configuration>
-                    <deployables>
-                        <deployable>
-                            <groupId>com.vokennore</groupId>
-                            <artifactId>HW7</artifactId>
-                            <type>war</type>
-                            <properties>
-                                <context>HW7</context>
-                            </properties>
-                        </deployable>
-                    </deployables>
-                </configuration>
             </plugin>
         </plugins>
     </build>

@@ -2,7 +2,9 @@ package com.vokennore.controller;
 
 import com.vokennore.config.TestJpaConfig;
 import com.vokennore.config.WebConfig;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -30,6 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         @Sql(scripts = "classpath:sql/userprofile-setup.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),
         @Sql(scripts = "classpath:sql/userprofile-cleanup.sql", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)
 })
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class UserProfileControllerIntegrationTest {
 
     @Autowired
@@ -37,10 +40,13 @@ class UserProfileControllerIntegrationTest {
 
     private MockMvc mockMvc;
 
+    @BeforeAll
+    void setUp() {
+        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+    }
+
     @Test
     void getByIdReturnsExistingProfile() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         mockMvc.perform(get("/api/user-profiles/4001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.firstName").value("Existing"))
@@ -49,8 +55,6 @@ class UserProfileControllerIntegrationTest {
 
     @Test
     void createNewProfileForUserWithoutOne() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         String requestBody = "{\"userId\":4001,\"avatarUrl\":\"new.png\",\"phoneNumber\":\"222\",\"firstName\":\"New\",\"lastName\":\"Profile\"}";
 
         mockMvc.perform(post("/api/user-profiles")
@@ -63,8 +67,6 @@ class UserProfileControllerIntegrationTest {
 
     @Test
     void updateReturnsUpdatedProfile() throws Exception {
-        mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
         String requestBody = "{\"userId\":4002,\"avatarUrl\":\"updated.png\",\"phoneNumber\":\"333\",\"firstName\":\"Updated\",\"lastName\":\"Name\"}";
 
         mockMvc.perform(put("/api/user-profiles/4001")
