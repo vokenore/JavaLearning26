@@ -1,37 +1,53 @@
 package com.vokennore.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.TaskDto;
 import com.vokennore.service.TaskService;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-public class TaskController extends BaseController {
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/tasks")
+public class TaskController {
 
     private final TaskService taskService;
 
-    public TaskController(TaskService taskService, ObjectMapper objectMapper) {
-        super(objectMapper);
+    public TaskController(TaskService taskService) {
         this.taskService = taskService;
     }
 
-    public String create(TaskDto dto) {
-        return toJson(taskService.create(dto));
+    @PostMapping
+    public TaskDto create(@RequestBody TaskDto dto) {
+        return taskService.create(dto);
     }
 
-    public String getById(Long taskId) {
-        return toJson(taskService.getById(taskId));
+    @GetMapping("/{id}")
+    public TaskDto getById(@PathVariable("id") Long id) {
+        return taskService.getById(id);
     }
 
-    public String getAll() {
-        return toJson(taskService.getAll());
+    @GetMapping
+    public List<TaskDto> getAll() {
+        return taskService.getAll();
     }
 
-    public String update(Long taskId, TaskDto dto) {
-        return toJson(taskService.update(taskId, dto));
+    @PutMapping("/{id}")
+    public TaskDto update(@PathVariable("id") Long id, @RequestBody TaskDto dto) {
+        return taskService.update(id, dto);
     }
 
-    public void delete(Long taskId) {
-        taskService.delete(taskId);
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable("id") Long id) {
+        taskService.delete(id);
     }
 }

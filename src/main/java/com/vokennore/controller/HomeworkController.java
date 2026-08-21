@@ -1,37 +1,53 @@
 package com.vokennore.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.HomeworkDto;
 import com.vokennore.service.HomeworkService;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-public class HomeworkController extends BaseController {
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/homeworks")
+public class HomeworkController {
 
     private final HomeworkService homeworkService;
 
-    public HomeworkController(HomeworkService homeworkService, ObjectMapper objectMapper) {
-        super(objectMapper);
+    public HomeworkController(HomeworkService homeworkService) {
         this.homeworkService = homeworkService;
     }
 
-    public String create(HomeworkDto dto) {
-        return toJson(homeworkService.create(dto));
+    @PostMapping
+    public HomeworkDto create(@RequestBody HomeworkDto dto) {
+        return homeworkService.create(dto);
     }
 
-    public String getById(Long id) {
-        return toJson(homeworkService.getById(id));
+    @GetMapping("/{id}")
+    public HomeworkDto getById(@PathVariable("id") Long id) {
+        return homeworkService.getById(id);
     }
 
-    public String getAll() {
-        return toJson(homeworkService.getAll());
+    @GetMapping
+    public List<HomeworkDto> getAll() {
+        return homeworkService.getAll();
     }
 
-    public String update(Long id, HomeworkDto dto) {
-        return toJson(homeworkService.update(id, dto));
+    @PutMapping("/{id}")
+    public HomeworkDto update(@PathVariable("id") Long id, @RequestBody HomeworkDto dto) {
+        return homeworkService.update(id, dto);
     }
 
-    public void delete(Long id) {
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable("id") Long id) {
         homeworkService.delete(id);
     }
 }

@@ -18,7 +18,7 @@ import jakarta.persistence.EntityManagerFactory;
 import java.util.Properties;
 
 @Configuration
-@ComponentScan(basePackageClasses = com.vokennore.repository.UserRepository.class)
+@ComponentScan(basePackages = {"com.vokennore.repository", "com.vokennore.service"})
 @EnableTransactionManagement
 public class TestJpaConfig {
 

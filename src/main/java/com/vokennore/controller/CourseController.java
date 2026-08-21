@@ -1,37 +1,63 @@
 package com.vokennore.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vokennore.dto.CourseDto;
+import com.vokennore.entity.Difficulty;
 import com.vokennore.service.CourseService;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-public class CourseController extends BaseController {
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/courses")
+public class CourseController {
 
     private final CourseService courseService;
 
-    public CourseController(CourseService courseService, ObjectMapper objectMapper) {
-        super(objectMapper);
+    public CourseController(CourseService courseService) {
         this.courseService = courseService;
     }
 
-    public String create(CourseDto dto) {
-        return toJson(courseService.create(dto));
+    @PostMapping
+    public CourseDto create(@RequestBody CourseDto dto) {
+        return courseService.create(dto);
     }
 
-    public String getById(Long courseId) {
-        return toJson(courseService.getById(courseId));
+    @GetMapping("/{id}")
+    public CourseDto getById(@PathVariable("id") Long id) {
+        return courseService.getById(id);
     }
 
-    public String getAll() {
-        return toJson(courseService.getAll());
+    @GetMapping
+    public List<CourseDto> getAll(@RequestParam(value = "difficulty", required = false) Difficulty difficulty) {
+        if (difficulty != null) {
+            return courseService.getByDifficulty(difficulty);
+        }
+        return courseService.getAll();
     }
 
-    public String update(Long courseId, CourseDto dto) {
-        return toJson(courseService.update(courseId, dto));
+    @PutMapping("/{id}")
+    public CourseDto update(@PathVariable("id") Long id, @RequestBody CourseDto dto) {
+        return courseService.update(id, dto);
     }
 
-    public void delete(Long courseId) {
-        courseService.delete(courseId);
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable("id") Long id) {
+        courseService.delete(id);
+    }
+
+    @GetMapping("/{id}/lessons-count")
+    public int countLessons(@PathVariable("id") Long id) {
+        return courseService.countLessons(id);
     }
 }
