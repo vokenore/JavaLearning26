@@ -38,4 +38,13 @@ public class JpaUserRepository extends AbstractDao<User, Long> implements UserRe
         List<User> results = query.getResultList();
         return results.stream().findFirst();
     }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        TypedQuery<User> query = getEntityManager().createQuery(
+                "SELECT u FROM User u WHERE u.email = :email", User.class);
+        query.setParameter("email", email);
+        List<User> results = query.getResultList();
+        return results.stream().findFirst();
+    }
 }
