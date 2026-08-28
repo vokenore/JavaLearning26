@@ -30,8 +30,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleGeneric(Exception e) {
-        String cause = e.getCause() != null ? e.getCause().toString() : "no cause";
-        return new ErrorResponse(e.getClass().getName() + ": " + e.getMessage() + " | cause: " + cause);
+        return new ErrorResponse("Internal server error");
     }
 }
 

@@ -34,8 +34,7 @@ public class SecurityConfig {
         this.jwtUtil = jwtUtil;
     }
 
-    @Bean
-    public ObjectMapper securityObjectMapper() {
+    private ObjectMapper securityObjectMapper() {
         return new ObjectMapper();
     }
 

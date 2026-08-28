@@ -1,5 +1,7 @@
 package com.vokennore.security;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,9 +35,10 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith(TOKEN_PREFIX)) {
             String token = header.substring(TOKEN_PREFIX.length());
 
-            if (jwtUtil.isValid(token)) {
-                String email = jwtUtil.extractEmail(token);
-                List<GrantedAuthority> authorities = jwtUtil.extractAuthorities(token).stream()
+            try {
+                Claims claims = jwtUtil.parseToken(token);
+                String email = jwtUtil.extractEmail(claims);
+                List<GrantedAuthority> authorities = jwtUtil.extractAuthorities(claims).stream()
                         .map(SimpleGrantedAuthority::new)
                         .map(GrantedAuthority.class::cast)
                         .toList();
@@ -44,6 +47,8 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(email, null, authorities);
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+            } catch (JwtException | IllegalArgumentException invalidToken) {
+                SecurityContextHolder.clearContext();
             }
         }
 
