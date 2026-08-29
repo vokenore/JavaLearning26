@@ -1,6 +1,7 @@
 package com.vokennore.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.vokennore.security.JwtAuthenticationFilter;
 import com.vokennore.security.JwtAuthorizationFilter;
 import com.vokennore.security.JwtUtil;
@@ -34,8 +35,11 @@ public class SecurityConfig {
         this.jwtUtil = jwtUtil;
     }
 
-    private ObjectMapper securityObjectMapper() {
-        return new ObjectMapper();
+    @Bean
+    public ObjectMapper objectMapper() {
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.registerModule(new JavaTimeModule());
+        return objectMapper;
     }
 
     @Bean
@@ -55,9 +59,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationManager authenticationManager) throws Exception {
-        ObjectMapper objectMapper = securityObjectMapper();
-
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationManager authenticationManager,
+                                                     ObjectMapper objectMapper) throws Exception {
         JwtAuthenticationFilter authenticationFilter = new JwtAuthenticationFilter(authenticationManager, jwtUtil, objectMapper);
         JwtAuthorizationFilter authorizationFilter = new JwtAuthorizationFilter(jwtUtil);
 
