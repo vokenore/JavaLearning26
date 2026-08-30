@@ -4,6 +4,7 @@ import org.hibernate.jpa.HibernatePersistenceProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.JpaVendorAdapter;
@@ -18,7 +19,8 @@ import jakarta.persistence.EntityManagerFactory;
 import java.util.Properties;
 
 @Configuration
-@ComponentScan(basePackages = {"com.vokennore.repository", "com.vokennore.service"})
+@ComponentScan(basePackages = {"com.vokennore.repository", "com.vokennore.service", "com.vokennore.security"})
+@Import({PropertiesConfig.class, SecurityConfig.class})
 @EnableTransactionManagement
 public class TestJpaConfig {
 

@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,11 +29,14 @@ class UserServiceImplTest {
     @Mock
     private UserRepository userRepository;
 
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
     private UserServiceImpl userService;
 
     @Test
     void createSavesUserThroughRepository() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder);
         User saved = new User(1L, "alice@example.com", "pass", Role.STUDENT);
         when(userRepository.save(any(User.class))).thenReturn(saved);
 
@@ -45,7 +49,7 @@ class UserServiceImplTest {
 
     @Test
     void getByIdReturnsDtoWhenFound() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder);
         User user = new User(1L, "alice@example.com", "pass", Role.STUDENT);
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
 
@@ -57,7 +61,7 @@ class UserServiceImplTest {
 
     @Test
     void getByIdThrowsNotFoundWhenMissing() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder);
         when(userRepository.findById(99L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> userService.getById(99L));
@@ -66,7 +70,7 @@ class UserServiceImplTest {
 
     @Test
     void updateModifiesExistingUser() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder);
         User existing = new User(1L, "old@example.com", "pass", Role.STUDENT);
         when(userRepository.findById(1L)).thenReturn(Optional.of(existing));
         when(userRepository.update(existing)).thenReturn(existing);
@@ -80,7 +84,7 @@ class UserServiceImplTest {
 
     @Test
     void deleteCallsRepositoryDeleteById() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder);
 
         userService.delete(5L);
 
@@ -90,7 +94,7 @@ class UserServiceImplTest {
 
     @Test
     void getByRoleDelegatesToRepository() {
-        userService = new UserServiceImpl(userRepository);
+        userService = new UserServiceImpl(userRepository, passwordEncoder);
         User mentor = new User(2L, "mentor@example.com", "pass", Role.MENTOR);
         when(userRepository.findByRole(Role.MENTOR)).thenReturn(List.of(mentor));
 

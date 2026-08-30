@@ -23,4 +23,6 @@ public interface UserRepository {
     List<User> findByRole(Role role);
 
     Optional<User> findByIdWithSubscriptions(Long userId);
+
+    Optional<User> findByEmail(String email);
 }

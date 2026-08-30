@@ -6,6 +6,7 @@ import com.vokennore.entity.Role;
 import com.vokennore.entity.User;
 import com.vokennore.exception.NotFoundException;
 import com.vokennore.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,15 +18,19 @@ import java.util.stream.Collectors;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     @Transactional
     public UserDto create(UserCreateDto dto) {
-        User saved = userRepository.save(dto.toEntity());
+        User entity = dto.toEntity();
+        entity.setPassword(passwordEncoder.encode(dto.getPassword()));
+        User saved = userRepository.save(entity);
         return UserDto.fromEntity(saved);
     }
 
