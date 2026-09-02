@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16
-    container_name: hw8-postgres
+    container_name: javaint-postgres
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
@@ -18,7 +18,7 @@ services:
 
   app:
     build: .
-    container_name: hw8-app
+    container_name: javaint-app
     depends_on:
       db:
         condition: service_healthy
@@ -26,7 +26,7 @@ services:
       DB_URL: jdbc:postgresql://db:5432/postgres
       DB_USERNAME: postgres
       DB_PASSWORD: javaint
-      JWT_SECRET: change-this-to-a-real-secret-with-at-least-32-bytes-length
+      JWT_SECRET: javaspringiscooljavaspringiscooljavaspringiscool
     ports:
       - "8080:8080"
 
