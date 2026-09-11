@@ -49,8 +49,6 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_MIN_INSYNC_REPLICAS: 2
-    volumes:
-      - kafka-1-data:/var/lib/kafka/data
 
   kafka-2:
     image: confluentinc/cp-kafka:7.6.1
@@ -72,8 +70,6 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_MIN_INSYNC_REPLICAS: 2
-    volumes:
-      - kafka-2-data:/var/lib/kafka/data
 
   kafka-3:
     image: confluentinc/cp-kafka:7.6.1
@@ -95,8 +91,6 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_MIN_INSYNC_REPLICAS: 2
-    volumes:
-      - kafka-3-data:/var/lib/kafka/data
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -120,15 +114,16 @@ services:
       - kafka-2
       - kafka-3
     entrypoint: ["/bin/sh", "-c"]
-    command: >
-      cub kafka-ready -b kafka-1:9092,kafka-2:9092,kafka-3:9092 3 90 &&
-      kafka-topics --create --if-not-exists
-      --bootstrap-server kafka-1:9092
-      --topic transfers
-      --partitions 3
-      --replication-factor 3
-      --config min.insync.replicas=2
-      --config retention.ms=300000
+    command:
+      - >
+        cub kafka-ready -b kafka-1:9092,kafka-2:9092,kafka-3:9092 3 90 &&
+        kafka-topics --create --if-not-exists
+        --bootstrap-server kafka-1:9092
+        --topic transfers
+        --partitions 3
+        --replication-factor 3
+        --config min.insync.replicas=2
+        --config retention.ms=300000
 
   producer:
     build: ./producer
@@ -195,6 +190,3 @@ services:
 
 volumes:
   bank-postgres-data:
-  kafka-1-data:
-  kafka-2-data:
-  kafka-3-data:
