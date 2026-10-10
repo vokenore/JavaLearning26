@@ -1,10 +1,7 @@
 package com.vokennore.config;
 
 import org.hibernate.jpa.HibernatePersistenceProvider;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.*;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.JpaVendorAdapter;
@@ -20,7 +17,7 @@ import java.util.Properties;
 
 @Configuration
 @ComponentScan(basePackages = {"com.vokennore.repository", "com.vokennore.service", "com.vokennore.security"})
-@Import({PropertiesConfig.class, SecurityConfig.class})
+@Import({PropertiesConfig.class, SecurityConfig.class, LiquibaseConfig.class})
 @EnableTransactionManagement
 public class TestJpaConfig {
 
@@ -32,14 +29,15 @@ public class TestJpaConfig {
     @Bean
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
-        dataSource.setDriverClassName("org.h2.Driver");
-        dataSource.setUrl("jdbc:h2:mem:test_" + System.nanoTime() + ";DB_CLOSE_DELAY=-1;MODE=PostgreSQL");
-        dataSource.setUsername("sa");
-        dataSource.setPassword("");
+        dataSource.setDriverClassName("org.postgresql.Driver");
+        dataSource.setUrl(SharedPostgres.url());
+        dataSource.setUsername(SharedPostgres.username());
+        dataSource.setPassword(SharedPostgres.password());
         return dataSource;
     }
 
     @Bean
+    @DependsOn("liquibase")
     public LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource dataSource) {
         LocalContainerEntityManagerFactoryBean factoryBean = new LocalContainerEntityManagerFactoryBean();
         factoryBean.setDataSource(dataSource);
@@ -50,7 +48,7 @@ public class TestJpaConfig {
         factoryBean.setJpaVendorAdapter(vendorAdapter);
 
         Properties jpaProperties = new Properties();
-        jpaProperties.put("hibernate.hbm2ddl.auto", "create-drop");
+        jpaProperties.put("hibernate.hbm2ddl.auto", "validate");
         factoryBean.setJpaProperties(jpaProperties);
 
         return factoryBean;
