@@ -14,13 +14,20 @@ import java.util.List;
 @Component
 public class JwtUtil {
 
+    private static final String TYPE_CLAIM = "type";
+    private static final String ACCESS = "access";
+    private static final String REFRESH = "refresh";
+
     private final SecretKey key;
     private final long expirationMillis;
+    private final long refreshExpirationMillis;
 
     public JwtUtil(@Value("${jwt.secret}") String secret,
-                    @Value("${jwt.expiration-ms}") long expirationMillis) {
+                    @Value("${jwt.expiration-ms}") long expirationMillis,
+                    @Value("${jwt.refresh-expiration-ms}") long refreshExpirationMillis) {
         this.key = Keys.hmacShaKeyFor(secret.getBytes());
         this.expirationMillis = expirationMillis;
+        this.refreshExpirationMillis = refreshExpirationMillis;
     }
 
     public String generateToken(String email, List<String> authorities) {
@@ -30,10 +37,27 @@ public class JwtUtil {
         return Jwts.builder()
                 .setSubject(email)
                 .claim("authorities", authorities)
+                .claim(TYPE_CLAIM, ACCESS)
                 .setIssuedAt(now)
                 .setExpiration(expiration)
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
+    }
+
+    public String generateRefreshToken(String email) {
+        Date now = new Date();
+
+        return Jwts.builder()
+                .setSubject(email)
+                .claim(TYPE_CLAIM, REFRESH)
+                .setIssuedAt(now)
+                .setExpiration(new Date(now.getTime() + refreshExpirationMillis))
+                .signWith(key, SignatureAlgorithm.HS256)
+                .compact();
+    }
+
+    public boolean isRefreshToken(Claims claims) {
+        return REFRESH.equals(claims.get(TYPE_CLAIM));
     }
 
     public Claims parseToken(String token) {

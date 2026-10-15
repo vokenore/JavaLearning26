@@ -21,6 +21,11 @@ import java.util.Properties;
 @EnableTransactionManagement
 public class TestJpaConfig {
 
+    static {
+        // tests must not load the dev seed data (changesets with context "seed")
+        System.setProperty("liquibase.contexts", "test");
+    }
+
     @Bean
     public static PersistenceAnnotationBeanPostProcessor persistenceAnnotationBeanPostProcessor() {
         return new PersistenceAnnotationBeanPostProcessor();

@@ -73,10 +73,14 @@ public class SecurityConfig {
                         .accessDeniedHandler(new RestAccessDeniedHandler(objectMapper)))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(new AntPathRequestMatcher("/api/auth/**")).permitAll()
+                        .requestMatchers(new AntPathRequestMatcher("/api/subscriptions", HttpMethod.GET.name())).hasRole("ADMIN")
+                        .requestMatchers(new AntPathRequestMatcher("/api/subscriptions/*/*/progress", HttpMethod.PATCH.name()))
+                                .hasAnyRole("ADMIN", "MENTOR")
                         .requestMatchers(new AntPathRequestMatcher("/api/**", HttpMethod.GET.name())).authenticated()
                         .requestMatchers(new AntPathRequestMatcher("/api/**", HttpMethod.POST.name())).hasRole("ADMIN")
                         .requestMatchers(new AntPathRequestMatcher("/api/**", HttpMethod.PUT.name())).hasRole("ADMIN")
                         .requestMatchers(new AntPathRequestMatcher("/api/**", HttpMethod.DELETE.name())).hasRole("ADMIN")
+                        .requestMatchers(new AntPathRequestMatcher("/api/**", HttpMethod.PATCH.name())).hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilter(authenticationFilter)
                 .addFilterBefore(authorizationFilter, UsernamePasswordAuthenticationFilter.class);

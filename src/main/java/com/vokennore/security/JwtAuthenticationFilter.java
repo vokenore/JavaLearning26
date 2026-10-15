@@ -50,11 +50,12 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
                 .map(GrantedAuthority::getAuthority)
                 .toList();
 
-        String token = jwtUtil.generateToken(email, authorities);
+        String accessToken = jwtUtil.generateToken(email, authorities);
+        String refreshToken = jwtUtil.generateRefreshToken(email);
 
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpStatus.OK.value());
-        objectMapper.writeValue(response.getWriter(), Map.of("token", token));
+        objectMapper.writeValue(response.getWriter(), Map.of("accessToken", accessToken, "refreshToken", refreshToken));
     }
 
     @Override

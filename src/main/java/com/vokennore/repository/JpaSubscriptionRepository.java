@@ -25,6 +25,14 @@ public class JpaSubscriptionRepository extends AbstractDao<Subscription, Long> i
     }
 
     @Override
+    public List<Subscription> findByStudentOrMentorId(Long userId) {
+        return getEntityManager().createQuery(
+                        "SELECT s FROM Subscription s WHERE s.student.id = :userId OR s.mentor.id = :userId", Subscription.class)
+                .setParameter("userId", userId)
+                .getResultList();
+    }
+
+    @Override
     public void deleteById(Long userId, Long courseId) {
         findById(userId, courseId).ifPresent(this::delete);
     }

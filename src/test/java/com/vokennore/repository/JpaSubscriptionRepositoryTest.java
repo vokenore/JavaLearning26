@@ -77,4 +77,11 @@ class JpaSubscriptionRepositoryTest {
 
         assertTrue(subscriptionRepository.findById(7001L, 7001L).isEmpty());
     }
+
+    @Test
+    void findsSubscriptionsByStudentOrMentorId() {
+        assertThat(subscriptionRepository.findByStudentOrMentorId(7001L)).hasSize(1);
+        assertThat(subscriptionRepository.findByStudentOrMentorId(7002L)).hasSize(1);
+        assertThat(subscriptionRepository.findByStudentOrMentorId(7003L)).isEmpty();
+    }
 }

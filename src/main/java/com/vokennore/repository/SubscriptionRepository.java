@@ -15,5 +15,7 @@ public interface SubscriptionRepository {
 
     List<Subscription> findAll();
 
+    List<Subscription> findByStudentOrMentorId(Long userId);
+
     void deleteById(Long userId, Long courseId);
 }

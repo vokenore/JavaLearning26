@@ -6,5 +6,6 @@
             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
 
     <include file="changelogs/changelog.sql" relativeToChangelogFile="true"/>
+    <include file="changelogs/seed-data.sql" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

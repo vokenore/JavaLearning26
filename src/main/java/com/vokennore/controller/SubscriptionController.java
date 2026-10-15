@@ -1,10 +1,13 @@
 package com.vokennore.controller;
 
 import com.vokennore.dto.SubscriptionDto;
+import com.vokennore.dto.SubscriptionProgressDto;
 import com.vokennore.service.SubscriptionService;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -32,8 +35,20 @@ public class SubscriptionController {
     }
 
     @GetMapping("/{userId}/{courseId}")
-    public SubscriptionDto getById(@PathVariable("userId") Long userId, @PathVariable("courseId") Long courseId) {
-        return subscriptionService.getById(userId, courseId);
+    public SubscriptionDto getById(@PathVariable("userId") Long userId, @PathVariable("courseId") Long courseId,
+                                    Authentication auth) {
+        return subscriptionService.getById(userId, courseId, auth);
+    }
+
+    @GetMapping("/my")
+    public List<SubscriptionDto> getMy(Authentication auth) {
+        return subscriptionService.getMy(auth);
+    }
+
+    @PatchMapping("/{userId}/{courseId}/progress")
+    public SubscriptionDto updateProgress(@PathVariable("userId") Long userId, @PathVariable("courseId") Long courseId,
+                                           @RequestBody SubscriptionProgressDto dto, Authentication auth) {
+        return subscriptionService.updateProgress(userId, courseId, dto, auth);
     }
 
     @GetMapping

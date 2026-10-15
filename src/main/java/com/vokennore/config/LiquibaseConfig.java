@@ -24,6 +24,9 @@ public class LiquibaseConfig {
     @Value("${liquibase.changelog}")
     private String changeLogPath;
 
+    @Value("${liquibase.contexts:}")
+    private String contexts;
+
     public LiquibaseConfig(DataSource dataSource) {
         this.dataSource = dataSource;
     }
@@ -34,7 +37,7 @@ public class LiquibaseConfig {
             Database database = DatabaseFactory.getInstance()
                     .findCorrectDatabaseImplementation(new JdbcConnection(connection));
             Liquibase liquibase = new Liquibase(changeLogPath, new ClassLoaderResourceAccessor(), database);
-            liquibase.update(new Contexts(), new LabelExpression());
+            liquibase.update(contexts.isBlank() ? new Contexts() : new Contexts(contexts), new LabelExpression());
             return liquibase;
         } catch (SQLException | LiquibaseException e) {
             throw new RuntimeException(e);

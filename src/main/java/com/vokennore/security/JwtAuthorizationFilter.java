@@ -37,6 +37,9 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
 
             try {
                 Claims claims = jwtUtil.parseToken(token);
+                if (jwtUtil.isRefreshToken(claims)) {
+                    throw new JwtException("Refresh token cannot be used to access the API");
+                }
                 String email = jwtUtil.extractEmail(claims);
                 List<GrantedAuthority> authorities = jwtUtil.extractAuthorities(claims).stream()
                         .map(SimpleGrantedAuthority::new)
